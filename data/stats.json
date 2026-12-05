@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-04T18:34:15.824423+00:00",
-  "totalArticles": 104,
-  "newArticlesInThisRun": 7,
+  "lastUpdated": "2026-12-05T08:38:33.122327+00:00",
+  "totalArticles": 105,
+  "newArticlesInThisRun": 1,
   "prunedArticles": 0,
   "activeFeeds": 11,
   "feedStatuses": {
@@ -9,7 +9,7 @@
       "title": "Golang Weekly",
       "category": "t-language",
       "url": "http://golangweekly.com/rss",
-      "lastChecked": "2026-12-04T18:34:10.751497+00:00",
+      "lastChecked": "2026-12-05T08:38:28.754398+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -18,7 +18,7 @@
       "title": "GitHub Weekly Trending Repositories",
       "category": "t-language",
       "url": "https://mshibanami.github.io/GitHubTrendingRSS/weekly/all.xml",
-      "lastChecked": "2026-12-04T18:34:11.535490+00:00",
+      "lastChecked": "2026-12-05T08:38:29.479882+00:00",
       "status": "ok",
       "articlesFetched": 16,
       "error": null
@@ -27,7 +27,7 @@
       "title": "Postgres Weekly",
       "category": "t-language",
       "url": "http://postgresweekly.com/rss/1g42j1di",
-      "lastChecked": "2026-12-04T18:34:12.007881+00:00",
+      "lastChecked": "2026-12-05T08:38:29.707508+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -36,7 +36,7 @@
       "title": "Changelog",
       "category": "tech",
       "url": "http://feeds.feedburner.com/thechangelog",
-      "lastChecked": "2026-12-04T18:34:12.441606+00:00",
+      "lastChecked": "2026-12-05T08:38:30.096681+00:00",
       "status": "ok",
       "articlesFetched": 50,
       "error": null
@@ -45,7 +45,7 @@
       "title": "JavaScript Weekly",
       "category": "tech",
       "url": "http://javascriptweekly.com/rss",
-      "lastChecked": "2026-12-04T18:34:12.942689+00:00",
+      "lastChecked": "2026-12-05T08:38:30.506899+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -54,7 +54,7 @@
       "title": "橘鸦AI早报",
       "category": "tech",
       "url": "https://daily.juya.uk/rss.xml",
-      "lastChecked": "2026-12-04T18:34:13.504140+00:00",
+      "lastChecked": "2026-12-05T08:38:31.034796+00:00",
       "status": "ok",
       "articlesFetched": 10,
       "error": null
@@ -63,7 +63,7 @@
       "title": "Node Weekly",
       "category": "tech",
       "url": "http://nodeweekly.com/rss/1j9a0ll9",
-      "lastChecked": "2026-12-04T18:34:13.999902+00:00",
+      "lastChecked": "2026-12-05T08:38:31.312927+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -72,7 +72,7 @@
       "title": "阮一峰的网络日志",
       "category": "tech",
       "url": "http://feeds.feedburner.com/ruanyifeng",
-      "lastChecked": "2026-12-04T18:34:14.268035+00:00",
+      "lastChecked": "2026-12-05T08:38:31.678490+00:00",
       "status": "ok",
       "articlesFetched": 6,
       "error": null
@@ -81,7 +81,7 @@
       "title": "Frontend Focus",
       "category": "tech",
       "url": "https://frontendfoc.us/rss",
-      "lastChecked": "2026-12-04T18:34:14.703741+00:00",
+      "lastChecked": "2026-12-05T08:38:32.346154+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -90,7 +90,7 @@
       "title": "React Status",
       "category": "tech",
       "url": "https://react.statuscode.com/rss",
-      "lastChecked": "2026-12-04T18:34:15.195056+00:00",
+      "lastChecked": "2026-12-05T08:38:32.666844+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -99,7 +99,7 @@
       "title": "selfh.st",
       "category": "tech",
       "url": "https://selfh.st/rss/",
-      "lastChecked": "2026-12-04T18:34:15.813044+00:00",
+      "lastChecked": "2026-12-05T08:38:32.966342+00:00",
       "status": "ok",
       "articlesFetched": 25,
       "error": null
