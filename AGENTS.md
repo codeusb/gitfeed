@@ -25,6 +25,17 @@
 - 后端：注意限流、并发、超时控制、重试、熔断、降级策略
 - 后端：传统分页、瀑布流游标分页(游标字段必须有序且唯一，如自增 id)
 
+- 后端通用分层架构
+
+请求流转链路(推荐非强制)：Client=》Middleware/Filter/Interceptor=》Controller/Router=》Service=》DAO/Repository/Mapper=》DB/Cache
+
+- Client：发起请求并接收响应的调用端（Web / App / 第三方服务）
+- Middleware / Filter / Interceptor：请求与响应链路上的横切处理
+- Controller / Router：路由分发、参数校验与响应封装；禁止写业务逻辑或直连数据库
+- Service：核心业务逻辑编排、事务/锁/幂等控制与第三方调用
+- DAO / Repository / Mapper：纯数据读写与结果映射；禁止包含业务逻辑
+- DB / Cache：数据持久化与缓存
+
 ## 前端
 
 - 前端：坚持“重逻辑、薄 UI”原则：数据处理、状态管理与接口请求抽离到独立的 Hooks / Service / 工具模块中，UI 组件只负责视图渲染与事件绑定
@@ -35,6 +46,37 @@
 - 前端：接口请求必须走统一封装层，集中处理超时、鉴权失效(如 401 跳转)与通用错误提示；禁止在业务组件中散落硬编码接口域名
 - 前端：高频切换 Tab、筛选或搜索等异步请求须处理竞态(如通过 AbortController 取消旧请求或校验最新请求标记)，防止旧响应覆盖新数据
 - 前端：列表超过 100 条用虚拟滚动；路由和大组件懒加载（动态 import），首屏只加载必要代码
+
+- React 系目录组织规范
+
+各层只有 1 个文件时直接裸放；同一类超过 1 个才建目录，并用 index.ts 统一出口
+
+```
+src/
+├── app/                    # 入口、路由、全局 Provider
+├── features/               # 业务功能，一个功能一个目录
+│   └── order/
+│       ├── components/     # UI
+│       ├── hooks/          # 逻辑
+│       ├── services/       # API
+│       ├── stores/         # 状态
+│       ├── context/        # 模块级 Context
+│       ├── types/          # 类型
+│       ├── constants/      # 常量
+│       ├── styles/         # 模块样式
+│       ├── utils/          # 模块工具
+│       └── index.ts        # 模块统一出口
+├── components/             # 全局通用 UI（无业务）
+├── hooks/                  # 全局 hooks
+├── services/               # 全局 API 封装
+├── stores/                 # 全局状态
+├── context/                # 全局 Context
+├── types/                  # 全局类型
+├── constants/              # 全局常量
+├── styles/                 # 全局样式
+├── utils/                  # 全局工具
+└── assets/                 # 静态资源
+```
 
 ## Git
 
