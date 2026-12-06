@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import {
   Modal,
   View,
@@ -7,21 +7,15 @@ import {
   ScrollView,
   TouchableOpacity,
   Pressable,
-  Linking,
-  Share,
   ActivityIndicator,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ArticleDetail, ArticleSummary, MobileSettings } from '../types';
-import { MobileDataService } from '../services/dataService';
+import { ArticleSummary, MobileSettings } from '../types';
 import { useTheme } from '../theme/ThemeContext';
+import { useArticleDetail } from '../hooks/useArticleDetail';
 import { RichContentRenderer } from './RichContentRenderer';
+import { ErrorBoundary } from './ErrorBoundary';
 import { X, Star, CheckCircle2, Circle, ArrowUp, ExternalLink, Share2 } from 'lucide-react-native';
-
-const KEY_FONT_SIZE = '@gitfeed_reader_font_size';
 
 interface ReaderModalProps {
   visible: boolean;
@@ -46,89 +40,23 @@ export const ReaderModal: React.FC<ReaderModalProps> = ({
 }) => {
   const { tokens } = useTheme();
   const insets = useSafeAreaInsets();
-  const [detail, setDetail] = useState<ArticleDetail | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [fontSize, setFontSize] = useState<number>(16);
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
-  const [showBottomBar, setShowBottomBar] = useState<boolean>(false);
-
-  // Load persisted font size
-  useEffect(() => {
-    if (visible) {
-      AsyncStorage.getItem(KEY_FONT_SIZE).then((val) => {
-        if (val) {
-          const num = Number(val);
-          if (num >= 12 && num <= 26) setFontSize(num);
-        }
-      });
-    }
-  }, [visible]);
-
-  const handleUpdateFontSize = (delta: number) => {
-    setFontSize((prev) => {
-      const next = Math.min(26, Math.max(12, prev + delta));
-      AsyncStorage.setItem(KEY_FONT_SIZE, String(next));
-      return next;
-    });
-  };
-
-  useEffect(() => {
-    if (!articleSummary || !visible) {
-      setDetail(null);
-      setScrollProgress(0);
-      return;
-    }
-
-    setShowBottomBar(false);
-    setLoading(true);
-    setScrollProgress(0);
-    MobileDataService.fetchArticleDetail(articleSummary.id, settings)
-      .then((res) => {
-        setDetail(res);
-      })
-      .catch((e) => {
-        console.warn('Failed to load article detail:', e);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, [articleSummary?.id, visible, settings]);
+  const {
+    detail,
+    loading,
+    error,
+    fontSize,
+    updateFontSize: handleUpdateFontSize,
+    retry,
+    scrollProgress,
+    showBottomBar,
+    toggleBottomBar,
+    handleScroll,
+    handleShare,
+    handleOpenBrowser,
+    formattedPubDate,
+  } = useArticleDetail(visible, articleSummary, settings);
 
   if (!articleSummary) return null;
-
-  const handleShare = () => {
-    Share.share({
-      title: articleSummary.title,
-      url: articleSummary.link,
-      message: `${articleSummary.title}\n${articleSummary.link}`,
-    });
-  };
-
-  const handleOpenBrowser = () => {
-    Linking.openURL(articleSummary.link);
-  };
-
-  const formatPubDate = (dateStr: string) => {
-    try {
-      return new Date(dateStr).toLocaleString(undefined, {
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-    } catch {
-      return '';
-    }
-  };
-
-  const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
-    const maxScroll = contentSize.height - layoutMeasurement.height;
-    if (maxScroll > 0) {
-      const p = Math.min(1, Math.max(0, contentOffset.y / maxScroll));
-      setScrollProgress(p);
-    }
-  };
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
@@ -208,7 +136,7 @@ export const ReaderModal: React.FC<ReaderModalProps> = ({
           onScroll={handleScroll}
           scrollEventThrottle={16}
         >
-          <Pressable onPress={() => setShowBottomBar((prev) => !prev)}>
+          <Pressable onPress={toggleBottomBar}>
           {/* Article Header Card */}
           <View
             style={[
@@ -221,6 +149,8 @@ export const ReaderModal: React.FC<ReaderModalProps> = ({
           >
             <View style={styles.feedRow}>
               <Text
+                numberOfLines={1}
+                ellipsizeMode="tail"
                 style={[
                   styles.feedBadge,
                   {
@@ -260,6 +190,8 @@ export const ReaderModal: React.FC<ReaderModalProps> = ({
 
             <View style={styles.metaRow}>
               <Text
+                numberOfLines={1}
+                ellipsizeMode="tail"
                 style={[
                   styles.author,
                   {
@@ -290,7 +222,7 @@ export const ReaderModal: React.FC<ReaderModalProps> = ({
                   },
                 ]}
               >
-                {formatPubDate(articleSummary.publishedAt)}
+                {formattedPubDate}
               </Text>
             </View>
           </View>
@@ -312,13 +244,33 @@ export const ReaderModal: React.FC<ReaderModalProps> = ({
                   正在排版与加载正文...
                 </Text>
               </View>
+            ) : error ? (
+              <View style={styles.loadingContainer}>
+                <Text style={[styles.loadingText, { color: '#ef4444', marginBottom: 10 }]}>
+                  加载正文失败：{error}
+                </Text>
+                <TouchableOpacity
+                  onPress={retry}
+                  style={[
+                    styles.bottomActionBtn,
+                    { backgroundColor: tokens.bgSubtle, borderColor: tokens.borderSubtle },
+                  ]}
+                  activeOpacity={0.7}
+                >
+                  <Text style={[styles.bottomBtnText, { color: tokens.textPrimary }]}>
+                    重新加载
+                  </Text>
+                </TouchableOpacity>
+              </View>
             ) : (
-              <RichContentRenderer
-                content={detail?.content || `<p>${articleSummary.snippet}</p>`}
-                fontSize={fontSize}
-                tokens={tokens}
-                coverImage={articleSummary.coverImage}
-              />
+              <ErrorBoundary>
+                <RichContentRenderer
+                  content={detail?.content || `<p>${articleSummary.snippet}</p>`}
+                  fontSize={fontSize}
+                  tokens={tokens}
+                  coverImage={articleSummary.coverImage}
+                />
+              </ErrorBoundary>
             )}
           </View>
 

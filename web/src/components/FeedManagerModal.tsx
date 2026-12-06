@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { X, Rss, Download, ExternalLink, CheckCircle, AlertTriangle, FileCode } from 'lucide-react';
 import { Category, Feed, FeedStats } from '../types';
-import { OpmlService } from '../services/opmlService';
+import { useFeedManager } from '../hooks/useFeedManager';
 
 interface FeedManagerModalProps {
   isOpen: boolean;
@@ -18,17 +18,10 @@ export const FeedManagerModal: React.FC<FeedManagerModalProps> = ({
   feeds,
   stats,
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const { selectedCategory, setSelectedCategory, filteredFeeds, exportOpml: handleExportOpml } =
+    useFeedManager(categories, feeds);
 
   if (!isOpen) return null;
-
-  const handleExportOpml = () => {
-    OpmlService.downloadOpmlFile(categories, feeds);
-  };
-
-  const filteredFeeds = feeds.filter(
-    (f) => selectedCategory === 'all' || f.category === selectedCategory
-  );
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-md animate-in fade-in duration-150">

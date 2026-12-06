@@ -109,6 +109,8 @@ export const FeedsDrawerModal: React.FC<FeedsDrawerModalProps> = ({
                       styles.catTitle,
                       { color: isCatActive ? tokens.accent : tokens.textSecondary },
                     ]}
+                    numberOfLines={1}
+                    ellipsizeMode="tail"
                   >
                     {cat.name}
                   </Text>

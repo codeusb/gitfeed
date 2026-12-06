@@ -120,18 +120,50 @@ const DEFAULT_SETTINGS: UserSettings = {
   autoMarkReadOnOpen: true,
 };
 
+const SETTINGS_STORAGE_KEY = 'gitfeed_settings';
+const TOKEN_DB_KEY = 'github_token';
+
 export async function loadSettings(): Promise<UserSettings> {
+  let baseSettings: UserSettings = { ...DEFAULT_SETTINGS };
+
   try {
-    const raw = localStorage.getItem('gitfeed_settings');
+    const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (raw) {
-      return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+      const parsed = JSON.parse(raw);
+      // Migrate legacy githubToken out of localStorage into IndexedDB
+      if (parsed.githubToken) {
+        const db = await getDB();
+        await db.put('settings', parsed.githubToken, TOKEN_DB_KEY);
+        const { githubToken: _removed, ...rest } = parsed;
+        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(rest));
+      }
+      baseSettings = { ...DEFAULT_SETTINGS, ...parsed, githubToken: '' };
     }
   } catch (e) {
     console.error('Failed to parse settings from localStorage', e);
   }
-  return DEFAULT_SETTINGS;
+
+  try {
+    const db = await getDB();
+    const token = await db.get('settings', TOKEN_DB_KEY);
+    if (typeof token === 'string') {
+      baseSettings.githubToken = token;
+    }
+  } catch (e) {
+    console.error('Failed to load token from IndexedDB', e);
+  }
+
+  return baseSettings;
 }
 
 export async function saveSettings(settings: UserSettings): Promise<void> {
-  localStorage.setItem('gitfeed_settings', JSON.stringify(settings));
+  const { githubToken, ...publicSettings } = settings;
+  localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(publicSettings));
+
+  const db = await getDB();
+  if (githubToken) {
+    await db.put('settings', githubToken, TOKEN_DB_KEY);
+  } else {
+    await db.delete('settings', TOKEN_DB_KEY);
+  }
 }

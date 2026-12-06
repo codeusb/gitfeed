@@ -10,7 +10,9 @@ import sys
 import json
 import time
 import hashlib
+import ipaddress
 import re
+import socket
 from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Optional, Any, Tuple
 from urllib.parse import urljoin, urlparse
@@ -215,6 +217,53 @@ def estimate_read_time(text: str) -> int:
     return minutes
 
 
+def validate_public_http_url(url: str) -> None:
+    """Validate URL scheme is http(s) and resolved IPs are public (SSRF guard)."""
+    parsed = urlparse(url)
+    if parsed.scheme.lower() not in ("http", "https"):
+        raise ValueError(f"Unsupported URL scheme: {parsed.scheme}")
+    hostname = parsed.hostname
+    if not hostname:
+        raise ValueError("URL missing hostname")
+
+    try:
+        addr_info = socket.getaddrinfo(hostname, parsed.port or (443 if parsed.scheme == "https" else 80), proto=socket.IPPROTO_TCP)
+    except socket.gaierror as exc:
+        raise ValueError(f"DNS resolution failed for {hostname}: {exc}") from exc
+
+    for info in addr_info:
+        ip_str = info[4][0]
+        ip_obj = ipaddress.ip_address(ip_str)
+        if (
+            ip_obj.is_private
+            or ip_obj.is_loopback
+            or ip_obj.is_link_local
+            or ip_obj.is_multicast
+            or ip_obj.is_reserved
+            or ip_obj.is_unspecified
+        ):
+            raise ValueError(f"Blocked non-public IP {ip_str} for host {hostname}")
+
+
+def safe_fetch_url(url: str, timeout: int = 18, max_redirects: int = 5) -> bytes:
+    """Fetch URL with SSRF validation on initial target and every redirect hop."""
+    current_url = url
+    for _ in range(max_redirects + 1):
+        validate_public_http_url(current_url)
+        resp = requests.get(
+            current_url,
+            headers=REQUEST_HEADERS,
+            timeout=timeout,
+            allow_redirects=False,
+        )
+        if 300 <= resp.status_code < 400 and resp.headers.get("Location"):
+            current_url = urljoin(current_url, resp.headers["Location"])
+            continue
+        resp.raise_for_status()
+        return resp.content
+    raise ValueError(f"Too many redirects (>{max_redirects}) for {url}")
+
+
 def fetch_single_feed(feed_cfg: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, Any], Optional[str]]:
     feed_id = feed_cfg["id"]
     feed_title = feed_cfg.get("title", feed_id)
@@ -223,9 +272,7 @@ def fetch_single_feed(feed_cfg: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], D
 
     print(f"-> Fetching [{feed_id}] ({feed_title}): {feed_url}")
     try:
-        resp = requests.get(feed_url, headers=REQUEST_HEADERS, timeout=18)
-        resp.raise_for_status()
-        content = resp.content
+        content = safe_fetch_url(feed_url, timeout=18)
     except Exception as e:
         err_msg = f"HTTP request failed: {str(e)}"
         print(f"   [Error] {err_msg}")

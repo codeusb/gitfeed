@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -8,20 +8,18 @@ import {
   TouchableOpacity,
   RefreshControl,
   StatusBar,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ArticleSummary, Category, Feed, MobileSettings } from './types';
-import { Storage, DEFAULT_SETTINGS } from './storage';
-import { MobileDataService } from './services/dataService';
-import { UpdateService } from './services/updateService';
-import { MobileSyncService } from './services/syncService';
+import { MobileSettings } from './types';
 import { ArticleCard } from './components/ArticleCard';
 import { ReaderModal } from './components/ReaderModal';
 import { SettingsModal } from './components/SettingsModal';
 import { FeedsDrawerModal } from './components/FeedsDrawerModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ThemeProvider, useTheme } from './theme/ThemeContext';
-import { RefreshCw, Settings, ChevronDown, Inbox } from 'lucide-react-native';
+import { useMobileSettings, useMobileAppController } from './hooks/useMobileAppController';
+import { RefreshCw, Settings, ChevronDown, Inbox, AlertCircle } from 'lucide-react-native';
 
 function MainAppContent({
   settings,
@@ -32,154 +30,36 @@ function MainAppContent({
 }) {
   const { tokens } = useTheme();
   const insets = useSafeAreaInsets();
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [feeds, setFeeds] = useState<Feed[]>([]);
-  const [articles, setArticles] = useState<ArticleSummary[]>([]);
-  const [readIds, setReadIds] = useState<Set<string>>(new Set());
-  const [starredIds, setStarredIds] = useState<Set<string>>(new Set());
-
-  const [refreshing, setRefreshing] = useState(false);
-  const [filterMode, setFilterMode] = useState<'all' | 'unread' | 'starred'>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [selectedFeed, setSelectedFeed] = useState<string | null>(null);
-
-  const [readingArticle, setReadingArticle] = useState<ArticleSummary | null>(null);
-  const [settingsVisible, setSettingsVisible] = useState(false);
-  const [drawerVisible, setDrawerVisible] = useState(false);
-
-  const loadAllData = useCallback(async (currentSettings: MobileSettings) => {
-    setRefreshing(true);
-    try {
-      const [rIds, sIds] = await Promise.all([Storage.getReadIds(), Storage.getStarredIds()]);
-      setReadIds(rIds);
-      setStarredIds(sIds);
-
-      const [feedsData, indexData] = await Promise.all([
-        MobileDataService.fetchFeeds(currentSettings).catch(() => ({ categories: [], feeds: [] })),
-        MobileDataService.fetchIndex(currentSettings).catch(() => []),
-      ]);
-
-      setCategories(feedsData.categories || []);
-      setFeeds(feedsData.feeds || []);
-      setArticles(indexData || []);
-
-      // Trigger background silent sync if GitHub token and repo are configured
-      if (currentSettings.githubToken && currentSettings.githubRepo) {
-        MobileSyncService.syncWithGitHub(currentSettings).then(async (res) => {
-          if (res.success) {
-            const [latestReads, latestStars] = await Promise.all([
-              Storage.getReadIds(),
-              Storage.getStarredIds(),
-            ]);
-            setReadIds(latestReads);
-            setStarredIds(latestStars);
-          }
-        }).catch(() => {});
-      }
-    } catch (e) {
-      console.warn('Error loading mobile feeds:', e);
-    } finally {
-      setRefreshing(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadAllData(settings);
-    UpdateService.checkForUpdates(settings.githubRepo, true);
-  }, [loadAllData, settings]);
-
-  // Debounced auto-sync when read/starred state changes
-  const syncTimeoutRef = useRef<any>(null);
-  const triggerDebouncedSync = useCallback((currentSettings: MobileSettings) => {
-    if (!currentSettings.githubToken || !currentSettings.githubRepo) return;
-    if (syncTimeoutRef.current) {
-      clearTimeout(syncTimeoutRef.current);
-    }
-    syncTimeoutRef.current = setTimeout(() => {
-      MobileSyncService.syncWithGitHub(currentSettings).catch(() => {});
-    }, 2500);
-  }, []);
-
-  const handleSelectArticle = (art: ArticleSummary) => {
-    setReadingArticle(art);
-    if (settings.autoMarkReadOnOpen && !readIds.has(art.id)) {
-      Storage.markRead(art.id).then(() => {
-        setReadIds((prev) => new Set([...prev, art.id]));
-        triggerDebouncedSync(settings);
-      });
-    }
-  };
-
-  const handleToggleRead = async (id: string) => {
-    if (readIds.has(id)) {
-      await Storage.markUnread(id);
-      setReadIds((prev) => {
-        const next = new Set(prev);
-        next.delete(id);
-        return next;
-      });
-    } else {
-      await Storage.markRead(id);
-      setReadIds((prev) => new Set([...prev, id]));
-    }
-    triggerDebouncedSync(settings);
-  };
-
-  const handleToggleStar = async (id: string) => {
-    const isStarred = starredIds.has(id);
-    await Storage.toggleStar(id, !isStarred);
-    setStarredIds((prev) => {
-      const next = new Set(prev);
-      if (isStarred) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-    triggerDebouncedSync(settings);
-  };
-
-  // Filtered articles
-  const filteredArticles = useMemo(() => {
-    return articles.filter((art) => {
-      if (selectedCategory && art.category !== selectedCategory) return false;
-      if (selectedFeed && art.feedId !== selectedFeed) return false;
-
-      if (filterMode === 'unread' && readIds.has(art.id)) return false;
-      if (filterMode === 'starred' && !starredIds.has(art.id)) return false;
-
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const titleMatch = art.title.toLowerCase().includes(q);
-        const snippetMatch = art.snippet.toLowerCase().includes(q);
-        return titleMatch || snippetMatch;
-      }
-      return true;
-    });
-  }, [articles, selectedCategory, selectedFeed, filterMode, readIds, starredIds, searchQuery]);
-
-  const feedUnreadCounts = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const a of articles) {
-      if (!readIds.has(a.id)) {
-        map[a.feedId] = (map[a.feedId] || 0) + 1;
-      }
-    }
-    return map;
-  }, [articles, readIds]);
-
-  const currentViewTitle = useMemo(() => {
-    if (selectedFeed) {
-      return feeds.find((f) => f.id === selectedFeed)?.title || '订阅源';
-    }
-    if (selectedCategory) {
-      return categories.find((c) => c.id === selectedCategory)?.name || '分类';
-    }
-    return '全部订阅';
-  }, [selectedFeed, selectedCategory, feeds, categories]);
+  const {
+    categories,
+    feeds,
+    articles,
+    readIds,
+    starredIds,
+    refreshing,
+    loadError,
+    loadAllData,
+    toggleRead,
+    toggleStar,
+    filterMode,
+    setFilterMode,
+    searchQuery,
+    setSearchQuery,
+    selectedCategory,
+    setSelectedCategory,
+    selectedFeed,
+    setSelectedFeed,
+    readingArticle,
+    setReadingArticle,
+    settingsVisible,
+    setSettingsVisible,
+    drawerVisible,
+    setDrawerVisible,
+    handleSelectArticle,
+    filteredArticles,
+    feedUnreadCounts,
+    currentViewTitle,
+  } = useMobileAppController(settings);
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: tokens.bgPage }]}>
@@ -251,8 +131,8 @@ function MainAppContent({
             isRead={readIds.has(item.id)}
             isStarred={starredIds.has(item.id)}
             onPress={() => handleSelectArticle(item)}
-            onToggleRead={() => handleToggleRead(item.id)}
-            onToggleStar={() => handleToggleStar(item.id)}
+            onToggleRead={() => toggleRead(item.id)}
+            onToggleStar={() => toggleStar(item.id)}
           />
         )}
         refreshControl={
@@ -264,13 +144,40 @@ function MainAppContent({
           />
         }
         ListEmptyComponent={
-          <View style={styles.emptyContainer}>
-            <Inbox size={44} color={tokens.textMuted} strokeWidth={1.5} style={{ marginBottom: 12 }} />
-            <Text style={[styles.emptyTitle, { color: tokens.textPrimary }]}>暂无文章</Text>
-            <Text style={[styles.emptyDesc, { color: tokens.textMuted }]}>
-              所有文章都已读完或当前分类下无文章
-            </Text>
-          </View>
+          refreshing && articles.length === 0 ? (
+            <View style={styles.emptyContainer}>
+              <ActivityIndicator size="large" color={tokens.accent} style={{ marginBottom: 12 }} />
+              <Text style={[styles.emptyTitle, { color: tokens.textPrimary }]}>正在加载订阅...</Text>
+              <Text style={[styles.emptyDesc, { color: tokens.textMuted }]}>正在获取最新文章索引</Text>
+            </View>
+          ) : loadError && articles.length === 0 ? (
+            <View style={styles.emptyContainer}>
+              <AlertCircle size={44} color="#ef4444" strokeWidth={1.5} style={{ marginBottom: 12 }} />
+              <Text style={[styles.emptyTitle, { color: tokens.textPrimary }]}>加载失败</Text>
+              <Text style={[styles.emptyDesc, { color: tokens.textMuted }]}>{loadError}</Text>
+              <TouchableOpacity
+                onPress={() => loadAllData(settings)}
+                style={{
+                  marginTop: 14,
+                  paddingHorizontal: 18,
+                  paddingVertical: 8,
+                  borderRadius: 10,
+                  backgroundColor: tokens.accent,
+                }}
+                activeOpacity={0.8}
+              >
+                <Text style={{ color: tokens.accentContrast, fontWeight: '600', fontSize: 13 }}>重试</Text>
+              </TouchableOpacity>
+            </View>
+          ) : (
+            <View style={styles.emptyContainer}>
+              <Inbox size={44} color={tokens.textMuted} strokeWidth={1.5} style={{ marginBottom: 12 }} />
+              <Text style={[styles.emptyTitle, { color: tokens.textPrimary }]}>暂无文章</Text>
+              <Text style={[styles.emptyDesc, { color: tokens.textMuted }]}>
+                所有文章都已读完或当前分类下无文章
+              </Text>
+            </View>
+          )
         }
       />
 
@@ -282,8 +189,8 @@ function MainAppContent({
         isRead={readingArticle ? readIds.has(readingArticle.id) : false}
         isStarred={readingArticle ? starredIds.has(readingArticle.id) : false}
         onClose={() => setReadingArticle(null)}
-        onToggleRead={() => readingArticle && handleToggleRead(readingArticle.id)}
-        onToggleStar={() => readingArticle && handleToggleStar(readingArticle.id)}
+        onToggleRead={() => readingArticle && toggleRead(readingArticle.id)}
+        onToggleStar={() => readingArticle && toggleStar(readingArticle.id)}
       />
 
       {/* Settings Modal */}
@@ -311,24 +218,13 @@ function MainAppContent({
 }
 
 export default function App() {
-  const [settings, setSettings] = useState<MobileSettings>(DEFAULT_SETTINGS);
-
-  useEffect(() => {
-    Storage.getSettings().then((s) => {
-      setSettings(s);
-    });
-  }, []);
-
-  const handleUpdateSettings = (newSettings: MobileSettings) => {
-    setSettings(newSettings);
-    Storage.saveSettings(newSettings);
-  };
+  const { settings, updateSettings } = useMobileSettings();
 
   return (
     <ErrorBoundary>
       <SafeAreaProvider>
         <ThemeProvider mode={settings.theme} palette={settings.palette || 'orange'}>
-          <MainAppContent settings={settings} onUpdateSettings={handleUpdateSettings} />
+          <MainAppContent settings={settings} onUpdateSettings={updateSettings} />
         </ThemeProvider>
       </SafeAreaProvider>
     </ErrorBoundary>

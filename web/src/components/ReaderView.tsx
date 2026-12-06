@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import {
   ExternalLink,
   Star,
@@ -13,8 +13,10 @@ import {
   Maximize2,
   Minimize2,
 } from 'lucide-react';
-import { ArticleDetail, ArticleSummary, UserSettings } from '../types';
-import { DataService } from '../services/dataService';
+import { ArticleSummary, UserSettings } from '../types';
+import { sanitizeHtml, sanitizeUrl } from '../utils/sanitize';
+import { formatPubDate } from '../../../shared/utils/dateFormat';
+import { useArticleDetail } from '../hooks/useArticleDetail';
 
 interface ReaderViewProps {
   articleSummary: ArticleSummary | null;
@@ -47,50 +49,17 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
   hasPrev,
   onBackToList,
 }) => {
-  const [detail, setDetail] = useState<ArticleDetail | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [fontSize, setFontSize] = useState<'sm' | 'md' | 'lg' | 'xl'>(settings.fontSize || 'md');
-  const [isSerif, setIsSerif] = useState(settings.fontFamily === 'serif');
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!articleSummary) {
-      setDetail(null);
-      return;
-    }
-
-    let isCurrent = true;
-    setLoading(true);
-    setError(null);
-
-    DataService.fetchArticleDetail(articleSummary.id, settings)
-      .then((data) => {
-        if (isCurrent) {
-          setDetail(data);
-          setLoading(false);
-        }
-      })
-      .catch((err) => {
-        if (isCurrent) {
-          console.error('Failed to load article detail:', err);
-          setError(err.message || '加载文章详情失败');
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      isCurrent = false;
-    };
-  }, [articleSummary?.id, settings]);
-
-  const handleCopyLink = () => {
-    if (articleSummary) {
-      navigator.clipboard.writeText(articleSummary.link);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const {
+    detail,
+    loading,
+    error,
+    fontSize,
+    setFontSize,
+    isSerif,
+    setIsSerif,
+    copied,
+    copyLink: handleCopyLink,
+  } = useArticleDetail(articleSummary, settings);
 
   const getFontSizeClass = () => {
     switch (fontSize) {
@@ -295,13 +264,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
               <span className="font-medium text-theme-primary">{articleSummary.author || articleSummary.feedTitle}</span>
               <span>•</span>
               <time dateTime={articleSummary.publishedAt} className="font-mono text-theme-muted">
-                {new Date(articleSummary.publishedAt).toLocaleString(undefined, {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })}
+                {formatPubDate(articleSummary.publishedAt, true)}
               </time>
             </div>
           </div>
@@ -314,7 +277,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
                 <span>播客音频节目</span>
               </div>
               <audio controls className="w-full h-10" preload="metadata">
-                <source src={audioAttachment.url} type={audioAttachment.type || 'audio/mpeg'} />
+                <source src={sanitizeUrl(audioAttachment.url)} type={audioAttachment.type || 'audio/mpeg'} />
                 您的浏览器不支持播放该音频。
               </audio>
             </div>
@@ -337,7 +300,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
               <p>{error}</p>
               <div className="mt-3">
                 <a
-                  href={articleSummary.link}
+                  href={sanitizeUrl(articleSummary.link)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center space-x-1 underline font-medium"
@@ -353,14 +316,16 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
           {!loading && detail && (
             <div
               className={`article-prose ${getFontSizeClass()} text-theme-primary`}
-              dangerouslySetInnerHTML={{ __html: detail.content || `<p>${articleSummary.snippet}</p>` }}
+              dangerouslySetInnerHTML={{
+                __html: sanitizeHtml(detail.content || `<p>${articleSummary.snippet}</p>`),
+              }}
             />
           )}
 
           {/* Bottom Navigation & Actions */}
           <div className="mt-12 pt-6 border-t border-theme-subtle flex flex-col sm:flex-row items-center justify-between gap-4">
             <a
-              href={articleSummary.link}
+              href={sanitizeUrl(articleSummary.link)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2.5 rounded-xl bg-theme-subtle hover:bg-theme-subtle-hover text-theme-primary transition-all duration-175 ease-astryx"

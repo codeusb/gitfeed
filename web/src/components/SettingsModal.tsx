@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { X, Save, RefreshCw, Key, Database, Sliders, CheckCircle2, AlertCircle, Moon, Sun, Laptop } from 'lucide-react';
 import { UserSettings } from '../types';
-import { SyncService } from '../services/syncService';
+import { useSettingsModal } from '../hooks/useSettingsModal';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -18,42 +18,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onSaveSettings,
   onSyncComplete,
 }) => {
-  const [formData, setFormData] = useState<UserSettings>({ ...settings });
-  const [syncStatus, setSyncStatus] = useState<{
-    loading: boolean;
-    success?: boolean;
-    message?: string;
-  }>({ loading: false });
-
-  // Sync formData whenever settings prop updates or modal is opened
-  useEffect(() => {
-    if (isOpen) {
-      setFormData({ ...settings });
-      setSyncStatus({ loading: false });
-    }
-  }, [isOpen, settings]);
+  const { formData, setFormData, syncStatus, handleSave, handleManualSync } = useSettingsModal(
+    isOpen,
+    settings,
+    onSaveSettings,
+    onClose,
+    onSyncComplete
+  );
 
   if (!isOpen) return null;
-
-  const handleSave = () => {
-    onSaveSettings(formData);
-    onClose();
-  };
-
-  const handleManualSync = async () => {
-    setSyncStatus({ loading: true });
-    // Auto-save form data so user never loses it if they sync and refresh
-    onSaveSettings(formData);
-    const res = await SyncService.syncWithGitHub(formData);
-    setSyncStatus({
-      loading: false,
-      success: res.success,
-      message: res.message,
-    });
-    if (res.success && onSyncComplete) {
-      onSyncComplete(res.newReadCount);
-    }
-  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-md animate-in fade-in duration-150">

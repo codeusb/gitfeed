@@ -1,6 +1,8 @@
 import React from 'react';
 import { Star, CheckCircle, Circle, Clock } from 'lucide-react';
 import { ArticleSummary } from '../types';
+import { sanitizeUrl } from '../utils/sanitize';
+import { formatRelativeTime } from '../../../shared/utils/dateFormat';
 
 interface ArticleCardProps {
   article: ArticleSummary;
@@ -21,26 +23,6 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
   onToggleRead,
   onToggleStar,
 }) => {
-  const formatTime = (dateStr: string) => {
-    try {
-      const pubDate = new Date(dateStr);
-      const now = new Date();
-      const diffMs = now.getTime() - pubDate.getTime();
-      const diffMins = Math.floor(diffMs / 60000);
-      const diffHours = Math.floor(diffMins / 60);
-      const diffDays = Math.floor(diffHours / 24);
-
-      if (diffMins < 1) return '刚刚';
-      if (diffMins < 60) return `${diffMins}m 前`;
-      if (diffHours < 24) return `${diffHours}h 前`;
-      if (diffDays === 1) return '昨天';
-      if (diffDays < 7) return `${diffDays}d 前`;
-      return pubDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    } catch {
-      return '';
-    }
-  };
-
   return (
     <div
       onClick={onSelect}
@@ -58,12 +40,15 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
           {!isRead && (
             <span className="w-2 h-2 rounded-full bg-theme-accent shrink-0" title="未读" />
           )}
-          <span className="font-semibold text-theme-primary truncate text-[11px] tracking-tight">
+          <span
+            className="font-semibold text-theme-primary truncate text-[11px] tracking-tight"
+            title={article.feedTitle}
+          >
             {article.feedTitle}
           </span>
           <span className="text-theme-muted">•</span>
           <span className="shrink-0 font-mono text-[11px] text-theme-muted">
-            {formatTime(article.publishedAt)}
+            {formatRelativeTime(article.publishedAt)}
           </span>
         </div>
 
@@ -97,6 +82,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
       <div className="flex gap-3">
         <div className="flex-1 min-w-0">
           <h2
+            title={article.title}
             className={`text-sm leading-snug line-clamp-2 mb-1 tracking-tight ${
               isRead
                 ? 'text-theme-secondary font-normal'
@@ -110,10 +96,10 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
           </p>
         </div>
 
-        {article.coverImage && (
+        {article.coverImage && sanitizeUrl(article.coverImage) !== '#' && (
           <div className="w-16 h-16 rounded-xl overflow-hidden bg-theme-subtle border border-theme-subtle shrink-0 self-start">
             <img
-              src={article.coverImage}
+              src={sanitizeUrl(article.coverImage)}
               alt=""
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               loading="lazy"

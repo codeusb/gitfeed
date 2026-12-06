@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import {
   Modal,
   View,
@@ -7,19 +7,14 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
-  Alert,
   ActivityIndicator,
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MobileSettings, ThemeMode, ColorPalette } from '../types';
-import { Storage } from '../storage';
-import { MobileSyncService } from '../services/syncService';
-import { UpdateService, CURRENT_VERSION } from '../services/updateService';
+import { CURRENT_VERSION } from '../services/updateService';
 import { useTheme } from '../theme/ThemeContext';
+import { useSettingsModal } from '../hooks/useSettingsModal';
 import { Moon, Sun, Laptop, RefreshCw } from 'lucide-react-native';
-
-const KEY_FONT_SIZE = '@gitfeed_reader_font_size';
 
 interface SettingsModalProps {
   visible: boolean;
@@ -36,49 +31,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 }) => {
   const { tokens } = useTheme();
   const insets = useSafeAreaInsets();
-  const [formData, setFormData] = useState<MobileSettings>({ ...settings });
-  const [syncing, setSyncing] = useState(false);
-  const [checkingUpdate, setCheckingUpdate] = useState(false);
-  const [readerFontSize, setReaderFontSize] = useState<number>(16);
-
-  useEffect(() => {
-    if (visible) {
-      setFormData({ ...settings });
-      AsyncStorage.getItem(KEY_FONT_SIZE).then((val) => {
-        if (val) {
-          const num = Number(val);
-          if (num >= 12 && num <= 26) setReaderFontSize(num);
-        }
-      });
-    }
-  }, [visible, settings]);
-
-  const handleSelectFontSize = async (size: number) => {
-    setReaderFontSize(size);
-    await AsyncStorage.setItem(KEY_FONT_SIZE, String(size));
-  };
-
-  const handleSave = async () => {
-    await Storage.saveSettings(formData);
-    onUpdateSettings(formData);
-    Alert.alert('设置已保存', '配置已成功更新');
-    onClose();
-  };
-
-  const handleSyncNow = async () => {
-    setSyncing(true);
-    await Storage.saveSettings(formData);
-    onUpdateSettings(formData);
-    const res = await MobileSyncService.syncWithGitHub(formData);
-    setSyncing(false);
-    Alert.alert(res.success ? '同步成功' : '同步失败', res.message);
-  };
-
-  const handleCheckUpdate = async () => {
-    setCheckingUpdate(true);
-    await UpdateService.checkForUpdates(formData.githubRepo || 'codeusb/gitfeed', false);
-    setCheckingUpdate(false);
-  };
+  const {
+    formData,
+    setFormData,
+    syncing,
+    checkingUpdate,
+    readerFontSize,
+    handleSelectFontSize,
+    handleSave,
+    handleSyncNow,
+    handleCheckUpdate,
+  } = useSettingsModal(visible, settings, onUpdateSettings, onClose);
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>

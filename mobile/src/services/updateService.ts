@@ -1,4 +1,5 @@
 import { Linking, Alert } from 'react-native';
+import { requestResponse } from './httpClient';
 
 export interface ReleaseInfo {
   version: string;
@@ -15,7 +16,7 @@ export class UpdateService {
   static async checkForUpdates(repo: string = 'codeusb/gitfeed', silent: boolean = false): Promise<ReleaseInfo | null> {
     try {
       const cleanRepo = repo.trim().replace(/^https?:\/\/github\.com\//, '');
-      const resp = await fetch(`https://api.github.com/repos/${cleanRepo}/releases/latest`, {
+      const resp = await requestResponse(`https://api.github.com/repos/${cleanRepo}/releases/latest`, {
         headers: {
           'Accept': 'application/vnd.github.v3+json',
           'User-Agent': 'GitFeed-Mobile-App',

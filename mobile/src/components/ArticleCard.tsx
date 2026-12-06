@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { ArticleSummary } from '../types';
 import { useTheme } from '../theme/ThemeContext';
 import { Star, CheckCircle2, Circle } from 'lucide-react-native';
+import { formatRelativeTime } from '../../../shared/utils/dateFormat';
 
 interface ArticleCardProps {
   article: ArticleSummary;
@@ -34,23 +35,6 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
     !article.coverImage.includes('/assets/icons/')
   );
 
-  const formatTime = (dateStr: string) => {
-    try {
-      const pub = new Date(dateStr).getTime();
-      const diffMin = Math.floor((Date.now() - pub) / 60000);
-      if (diffMin < 1) return '刚刚';
-      if (diffMin < 60) return `${diffMin}m前`;
-      const diffHours = Math.floor(diffMin / 60);
-      if (diffHours < 24) return `${diffHours}h前`;
-      const diffDays = Math.floor(diffHours / 24);
-      if (diffDays === 1) return '昨天';
-      if (diffDays < 7) return `${diffDays}d前`;
-      return new Date(dateStr).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    } catch {
-      return '';
-    }
-  };
-
   return (
     <TouchableOpacity
       activeOpacity={0.7}
@@ -72,7 +56,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
             {article.feedTitle}
           </Text>
           <Text style={[styles.dotSeparator, { color: tokens.textMuted }]}>•</Text>
-          <Text style={[styles.timeText, { color: tokens.textSecondary }]}>{formatTime(article.publishedAt)}</Text>
+          <Text style={[styles.timeText, { color: tokens.textSecondary }]}>{formatRelativeTime(article.publishedAt)}</Text>
         </View>
 
         <View style={styles.rightActions}>

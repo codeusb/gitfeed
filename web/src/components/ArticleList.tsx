@@ -1,7 +1,8 @@
-import React, { useState, useMemo } from 'react';
-import { Search, CheckCheck, Menu, X, Inbox } from 'lucide-react';
+import React from 'react';
+import { Search, CheckCheck, Menu, X, Inbox, AlertCircle, RotateCcw } from 'lucide-react';
 import { ArticleSummary, ViewSelection, FilterMode } from '../types';
 import { ArticleCard } from './ArticleCard';
+import { useArticleList } from '../hooks/useArticleList';
 
 interface ArticleListProps {
   articles: ArticleSummary[];
@@ -9,10 +10,13 @@ interface ArticleListProps {
   selectedArticleId: string | null;
   readIds: Set<string>;
   starredIds: Set<string>;
+  isLoading?: boolean;
+  error?: string | null;
+  onRetry?: () => void;
   onSelectArticle: (article: ArticleSummary) => void;
   onToggleRead: (articleId: string) => void;
   onToggleStar: (articleId: string) => void;
-  onMarkCurrentViewRead: () => void;
+  onMarkCurrentViewRead: () => Promise<void> | void;
   onOpenMobileDrawer: () => void;
 }
 
@@ -22,84 +26,69 @@ export const ArticleList: React.FC<ArticleListProps> = ({
   selectedArticleId,
   readIds,
   starredIds,
+  isLoading = false,
+  error = null,
+  onRetry,
   onSelectArticle,
   onToggleRead,
   onToggleStar,
   onMarkCurrentViewRead,
   onOpenMobileDrawer,
 }) => {
-  const [filterMode, setFilterMode] = useState<FilterMode>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const {
+    filterMode,
+    setFilterMode,
+    searchQuery,
+    setSearchQuery,
+    isMarkingAll,
+    listContainerRef,
+    useVirtualScroll,
+    setScrollTop,
+    filteredArticles,
+    unreadInCurrentView,
+    visibleSlice,
+    paddingTop,
+    paddingBottom,
+    handleMarkAllClick,
+  } = useArticleList(articles, currentSelection, readIds, starredIds, onMarkCurrentViewRead);
 
-  // 1. Filter by currentSelection
-  const scopedArticles = useMemo(() => {
-    return articles.filter((art) => {
-      if (currentSelection.type === 'unread') {
-        return !readIds.has(art.id);
-      }
-      if (currentSelection.type === 'starred') {
-        return starredIds.has(art.id);
-      }
-      if (currentSelection.type === 'category') {
-        return art.category === currentSelection.id;
-      }
-      if (currentSelection.type === 'feed') {
-        return art.feedId === currentSelection.id;
-      }
-      return true; // 'all'
-    });
-  }, [articles, currentSelection, readIds, starredIds]);
-
-  // 2. Filter by search & filterMode
-  const filteredArticles = useMemo(() => {
-    return scopedArticles.filter((art) => {
-      // Sub filter mode
-      if (filterMode === 'unread' && readIds.has(art.id)) return false;
-      if (filterMode === 'starred' && !starredIds.has(art.id)) return false;
-
-      // Search query
-      if (searchQuery.trim()) {
-        const query = searchQuery.toLowerCase();
-        const titleMatch = art.title.toLowerCase().includes(query);
-        const snippetMatch = art.snippet.toLowerCase().includes(query);
-        const authorMatch = art.author?.toLowerCase().includes(query);
-        return titleMatch || snippetMatch || authorMatch;
-      }
-
-      return true;
-    });
-  }, [scopedArticles, filterMode, searchQuery, readIds, starredIds]);
-
-  const unreadInCurrentView = scopedArticles.filter(a => !readIds.has(a.id)).length;
+  const headerTitle = currentSelection.title || '全部文章';
 
   return (
     <div className="flex-1 md:w-80 lg:w-96 md:flex-initial h-full flex flex-col bg-theme-page border-r border-theme-subtle select-none transition-colors duration-175 ease-astryx">
       {/* Header */}
       <div className="p-3 border-b border-theme-subtle bg-theme-surface/85 backdrop-blur-md space-y-2.5">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 min-w-0">
             <button
               onClick={onOpenMobileDrawer}
               className="md:hidden p-1.5 rounded-xl hover:bg-theme-subtle text-theme-secondary"
+              aria-label="打开订阅源菜单"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h2 className="font-bold text-base text-theme-primary truncate max-w-[200px] tracking-tight">
-              {currentSelection.title || '全部文章'}
+            <h2
+              className="font-bold text-base text-theme-primary truncate max-w-[200px] tracking-tight"
+              title={headerTitle}
+            >
+              {headerTitle}
             </h2>
-            <span className="text-xs font-mono text-theme-muted">
+            <span className="text-xs font-mono text-theme-muted shrink-0">
               ({filteredArticles.length})
             </span>
           </div>
 
           {unreadInCurrentView > 0 && (
             <button
-              onClick={onMarkCurrentViewRead}
-              className="text-xs flex items-center space-x-1 text-theme-secondary hover:text-theme-accent py-1 px-2 rounded-xl hover:bg-theme-subtle transition-all duration-175 ease-astryx"
+              onClick={handleMarkAllClick}
+              disabled={isMarkingAll}
+              className="text-xs flex items-center space-x-1 text-theme-secondary hover:text-theme-accent disabled:opacity-50 disabled:cursor-not-allowed py-1 px-2 rounded-xl hover:bg-theme-subtle transition-all duration-175 ease-astryx shrink-0"
               title="将当前列表全部标为已读"
             >
               <CheckCheck className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline font-medium">标为已读</span>
+              <span className="hidden sm:inline font-medium">
+                {isMarkingAll ? '处理中...' : '标为已读'}
+              </span>
             </button>
           )}
         </div>
@@ -118,6 +107,7 @@ export const ArticleList: React.FC<ArticleListProps> = ({
             <button
               onClick={() => setSearchQuery('')}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-theme-muted hover:text-theme-primary"
+              aria-label="清空搜索"
             >
               <X className="w-3 h-3" />
             </button>
@@ -143,8 +133,41 @@ export const ArticleList: React.FC<ArticleListProps> = ({
       </div>
 
       {/* Articles List */}
-      <div className="flex-1 overflow-y-auto py-1.5">
-        {filteredArticles.length === 0 ? (
+      <div
+        ref={listContainerRef}
+        onScroll={(e) => {
+          if (useVirtualScroll) {
+            setScrollTop(e.currentTarget.scrollTop);
+          }
+        }}
+        className="flex-1 overflow-y-auto py-1.5"
+      >
+        {isLoading && articles.length === 0 ? (
+          <div className="p-4 space-y-3">
+            {[1, 2, 3, 4].map((idx) => (
+              <div key={idx} className="p-3 rounded-xl bg-theme-card border border-theme-subtle animate-pulse space-y-2">
+                <div className="h-3.5 bg-theme-subtle rounded w-3/4" />
+                <div className="h-3 bg-theme-subtle rounded w-full" />
+                <div className="h-2.5 bg-theme-subtle rounded w-1/3" />
+              </div>
+            ))}
+          </div>
+        ) : error && articles.length === 0 ? (
+          <div className="h-64 flex flex-col items-center justify-center p-6 text-center text-theme-muted">
+            <AlertCircle className="w-10 h-10 stroke-[1.5] mb-3 text-red-500/80" />
+            <p className="text-sm font-medium text-theme-primary">加载文章失败</p>
+            <p className="text-xs text-theme-muted mt-1 max-w-xs break-words">{error}</p>
+            {onRetry && (
+              <button
+                onClick={onRetry}
+                className="mt-4 inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-theme-subtle hover:bg-theme-subtle-hover text-xs font-medium text-theme-primary transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>重新加载</span>
+              </button>
+            )}
+          </div>
+        ) : filteredArticles.length === 0 ? (
           <div className="h-64 flex flex-col items-center justify-center p-6 text-center text-theme-muted">
             <Inbox className="w-12 h-12 stroke-[1.2] mb-3 opacity-40 text-theme-primary" />
             <p className="text-sm font-medium text-theme-primary">暂无文章</p>
@@ -153,24 +176,26 @@ export const ArticleList: React.FC<ArticleListProps> = ({
             </p>
           </div>
         ) : (
-          filteredArticles.map((article) => (
-            <ArticleCard
-              key={article.id}
-              article={article}
-              isSelected={selectedArticleId === article.id}
-              isRead={readIds.has(article.id)}
-              isStarred={starredIds.has(article.id)}
-              onSelect={() => onSelectArticle(article)}
-              onToggleRead={(e) => {
-                e.stopPropagation();
-                onToggleRead(article.id);
-              }}
-              onToggleStar={(e) => {
-                e.stopPropagation();
-                onToggleStar(article.id);
-              }}
-            />
-          ))
+          <div style={{ paddingTop, paddingBottom }}>
+            {visibleSlice.map((article) => (
+              <ArticleCard
+                key={article.id}
+                article={article}
+                isSelected={selectedArticleId === article.id}
+                isRead={readIds.has(article.id)}
+                isStarred={starredIds.has(article.id)}
+                onSelect={() => onSelectArticle(article)}
+                onToggleRead={(e) => {
+                  e.stopPropagation();
+                  onToggleRead(article.id);
+                }}
+                onToggleStar={(e) => {
+                  e.stopPropagation();
+                  onToggleStar(article.id);
+                }}
+              />
+            ))}
+          </div>
         )}
       </div>
     </div>
