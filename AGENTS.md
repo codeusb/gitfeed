@@ -57,14 +57,14 @@ src/
 ├── features/               # 业务功能，一个功能一个目录
 │   └── order/
 │       ├── components/     # UI
-│       ├── hooks/          # 逻辑
-│       ├── services/       # API
-│       ├── stores/         # 状态
-│       ├── context/        # 模块级 Context
-│       ├── types/          # 类型
-│       ├── constants/      # 常量
+│       ├── hooks/          # 逻辑[单文件命名 useXxx.ts]
+│       ├── services/       # API[单文件命名 xxxService.ts]
+│       ├── stores/         # 状态[单文件命名 xxxStore.ts]
+│       ├── context/        # 模块级 Context[单文件命名 context.ts]
+│       ├── types/          # 类型[单文件命名 types.ts]
+│       ├── constants/      # 常量[单文件命名 constant.ts]
+│       ├── utils/          # 模块工具[单文件命名 util.ts]
 │       ├── styles/         # 模块样式
-│       ├── utils/          # 模块工具
 │       └── index.ts        # 模块统一出口
 ├── components/             # 全局通用 UI（无业务）
 ├── hooks/                  # 全局 hooks
@@ -73,8 +73,8 @@ src/
 ├── context/                # 全局 Context
 ├── types/                  # 全局类型
 ├── constants/              # 全局常量
-├── styles/                 # 全局样式
 ├── utils/                  # 全局工具
+├── styles/                 # 全局样式
 └── assets/                 # 静态资源
 ```
 

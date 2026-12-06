@@ -65,6 +65,8 @@ export async function syncStateWithGitHub(
       }
     } else if (getResp.status === 404) {
       fileSha = null;
+    } else if (getResp.status === 401 || getResp.status === 403) {
+      throw new Error('GitHub Token 鉴权失效或权限不足，请检查设置');
     } else {
       const errJson = await getResp.json().catch(() => ({}));
       throw new Error(errJson?.message || `GitHub API 错误: ${getResp.status}`);

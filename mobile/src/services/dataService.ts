@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ArticleSummary, ArticleDetail, Category, Feed, MobileSettings } from '../types';
 import { Storage } from '../storage';
+import { DEFAULT_MOBILE_DATA_URL } from '../constant';
 import {
   normalizeDataSourceUrl,
   fetchFeedIndex,
@@ -10,7 +11,6 @@ import {
 
 const KEY_CACHED_INDEX = '@gitfeed_cached_index';
 const KEY_CACHED_FEEDS = '@gitfeed_cached_feeds';
-const DEFAULT_MOBILE_DATA_URL = 'https://codeusb.github.io/gitfeed/data';
 
 export class MobileDataService {
   private static getBaseUrl(settings: MobileSettings): string {

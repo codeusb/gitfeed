@@ -1,4 +1,4 @@
-export type HttpErrorCode = 'TIMEOUT' | 'ABORTED' | 'NETWORK_ERROR' | 'HTTP_ERROR';
+export type HttpErrorCode = 'TIMEOUT' | 'ABORTED' | 'NETWORK_ERROR' | 'UNAUTHORIZED' | 'HTTP_ERROR';
 
 export class HttpError extends Error {
   readonly code: HttpErrorCode;
@@ -19,6 +19,16 @@ export interface RequestOptions extends RequestInit {
 }
 
 const DEFAULT_TIMEOUT_MS = 15000;
+
+type UnauthorizedHandler = (url: string, status: number) => void;
+let unauthorizedHandler: UnauthorizedHandler | null = null;
+
+/**
+ * 注册全局 401 鉴权失效处理回调。
+ */
+export function setUnauthorizedHandler(handler: UnauthorizedHandler | null): void {
+  unauthorizedHandler = handler;
+}
 
 /**
  * 统一 HTTP 请求封装层：集中处理超时控制、外部取消信号与标准错误分类。
@@ -43,10 +53,14 @@ export async function requestResponse(url: string, options: RequestOptions = {})
   }, timeoutMs);
 
   try {
-    return await fetch(url, {
+    const resp = await fetch(url, {
       ...fetchOptions,
       signal: controller.signal,
     });
+    if (resp.status === 401) {
+      unauthorizedHandler?.(url, resp.status);
+    }
+    return resp;
   } catch (err: any) {
     if (timedOut) {
       throw new HttpError(`请求超时 (${timeoutMs}ms)`, 'TIMEOUT', url);
@@ -64,7 +78,8 @@ export async function requestResponse(url: string, options: RequestOptions = {})
 export async function requestJson<T>(url: string, options: RequestOptions = {}): Promise<T> {
   const resp = await requestResponse(url, options);
   if (!resp.ok) {
-    throw new HttpError(`HTTP ${resp.status} ${resp.statusText}`.trim(), 'HTTP_ERROR', url, resp.status);
+    const code: HttpErrorCode = resp.status === 401 ? 'UNAUTHORIZED' : 'HTTP_ERROR';
+    throw new HttpError(`HTTP ${resp.status} ${resp.statusText}`.trim(), code, url, resp.status);
   }
   return resp.json() as Promise<T>;
 }
