@@ -40,6 +40,55 @@ interface RichContentRendererProps {
   coverImage?: string | null;
 }
 
+/** Preserved pre-HIG reader tokens so Markdown/rich-content rendering stays identical. */
+const LEGACY_READER_TOKENS_LIGHT: ThemeTokens = {
+  isDark: false,
+  bgPage: '#F1F4F7',
+  bgSurface: '#FFFFFF',
+  bgCard: '#FFFFFF',
+  bgCardRead: '#F1F4F7',
+  bgSubtle: '#0536590C',
+  bgInput: '#FFFFFF',
+  borderSubtle: '#05365919',
+  borderMuted: '#878D95',
+  textPrimary: '#0A1317',
+  textSecondary: '#445564',
+  textMuted: '#4E606F',
+  accent: '#EB6E00',
+  accentHover: '#E9690B',
+  accentSubtle: '#F2790233',
+  accentContrast: '#FFFFFF',
+  statusBar: 'dark-content',
+  statusSuccess: '#0D8626',
+  statusWarning: '#E9AF08',
+  statusError: '#E3193B',
+  statusInfo: '#0064E0',
+};
+
+const LEGACY_READER_TOKENS_DARK: ThemeTokens = {
+  isDark: true,
+  bgPage: '#111112',
+  bgSurface: '#1F1F22',
+  bgCard: '#1F1F22',
+  bgCardRead: '#1111127F',
+  bgSubtle: '#FFFFFF0C',
+  bgInput: '#111112',
+  borderSubtle: '#F2F4F619',
+  borderMuted: '#666A70',
+  textPrimary: '#DFE2E5',
+  textSecondary: '#B0B5BB',
+  textMuted: '#AAAFB5',
+  accent: '#FB8C00',
+  accentHover: '#FDB876',
+  accentSubtle: '#F2790233',
+  accentContrast: '#FFFFFF',
+  statusBar: 'light-content',
+  statusSuccess: '#0D8626',
+  statusWarning: '#F2C00B',
+  statusError: '#F5394F',
+  statusInfo: '#0064E0',
+};
+
 // -------------------------------------------------------------
 // Component: Fullscreen Lightbox Modal
 // -------------------------------------------------------------
@@ -556,9 +605,12 @@ const RelatedLinksCard: React.FC<{
 export const RichContentRenderer: React.FC<RichContentRendererProps> = ({
   content,
   fontSize = 16,
-  tokens,
+  tokens: externalTokens,
   coverImage,
 }) => {
+  const tokens = externalTokens.isDark
+    ? LEGACY_READER_TOKENS_DARK
+    : LEGACY_READER_TOKENS_LIGHT;
   const [lightboxState, setLightboxState] = useState<{
     visible: boolean;
     images: { src: string; alt?: string }[];
