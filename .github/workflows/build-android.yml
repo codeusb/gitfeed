@@ -8,6 +8,7 @@ on:
       - main
     paths:
       - 'mobile/**'
+      - 'shared/**'
       - '.github/workflows/build-android.yml'
   workflow_dispatch:
     inputs:
