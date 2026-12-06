@@ -222,7 +222,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <SafeAreaProvider>
-        <ThemeProvider mode={settings.theme} palette={settings.palette || 'orange'}>
+        <ThemeProvider mode={settings.theme}>
           <MainAppContent settings={settings} onUpdateSettings={updateSettings} />
         </ThemeProvider>
       </SafeAreaProvider>

@@ -81,5 +81,18 @@ export async function requestJson<T>(url: string, options: RequestOptions = {}):
     const code: HttpErrorCode = resp.status === 401 ? 'UNAUTHORIZED' : 'HTTP_ERROR';
     throw new HttpError(`HTTP ${resp.status} ${resp.statusText}`.trim(), code, url, resp.status);
   }
-  return resp.json() as Promise<T>;
+  const contentType = resp.headers.get('content-type') || '';
+  if (contentType.includes('text/html')) {
+    throw new HttpError(
+      '数据源返回了 HTML 页面而非 JSON 数据，请检查数据源地址或静态资源配置',
+      'HTTP_ERROR',
+      url,
+      resp.status
+    );
+  }
+  try {
+    return (await resp.json()) as T;
+  } catch {
+    throw new HttpError('数据解析失败，响应内容不是有效的 JSON 格式', 'HTTP_ERROR', url, resp.status);
+  }
 }

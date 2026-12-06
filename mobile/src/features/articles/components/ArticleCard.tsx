@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 12,
     marginVertical: 5,
     padding: 16,
-    borderRadius: 18,
+    borderRadius: 16,
     borderWidth: 1,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   thumbnail: {
     width: 68,
     height: 68,
-    borderRadius: 14,
+    borderRadius: 8,
     borderWidth: 1,
   },
 });

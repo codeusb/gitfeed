@@ -22,10 +22,10 @@ export const MobileNav: React.FC<MobileNavProps> = ({
   onOpenSettings,
 }) => {
   return (
-    <nav className="md:hidden h-14 bg-theme-surface/90 backdrop-blur-lg border-t border-theme-border-subtle flex items-center justify-around px-2 shrink-0 z-dropdown pb-safe transition-colors duration-fast ease-astryx">
+    <nav className="md:hidden h-14 mx-3 mb-2 rounded-full apple-glass flex items-center justify-around px-3 shrink-0 z-sticky pb-safe transition-colors duration-fast ease-apple">
       <button
         onClick={onOpenDrawer}
-        className="flex flex-col items-center justify-center py-1.5 px-3 rounded-element text-theme-text-secondary hover:text-theme-text-primary transition-all duration-fast"
+        className="flex flex-col items-center justify-center py-1 px-3 rounded-full text-theme-text-secondary hover:text-theme-text-primary apple-press"
       >
         <Rss className="w-5 h-5 mb-0.5" />
         <span className="text-xs font-medium tracking-tight">订阅源</span>
@@ -33,7 +33,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
 
       <button
         onClick={onSelectArticles}
-        className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-element relative transition-all duration-fast ${
+        className={`flex flex-col items-center justify-center py-1 px-3 rounded-full relative apple-press ${
           currentSelection.type !== 'starred'
             ? 'text-theme-accent font-semibold'
             : 'text-theme-text-secondary'
@@ -48,7 +48,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
 
       <button
         onClick={onSelectStarred}
-        className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-element relative transition-all duration-fast ${
+        className={`flex flex-col items-center justify-center py-1 px-3 rounded-full relative apple-press ${
           currentSelection.type === 'starred'
             ? 'text-theme-accent font-semibold'
             : 'text-theme-text-secondary'
@@ -63,7 +63,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
 
       <button
         onClick={onOpenSettings}
-        className="flex flex-col items-center justify-center py-1.5 px-3 rounded-element text-theme-text-secondary hover:text-theme-text-primary transition-all duration-fast"
+        className="flex flex-col items-center justify-center py-1 px-3 rounded-full text-theme-text-secondary hover:text-theme-text-primary apple-press"
       >
         <Settings className="w-5 h-5 mb-0.5" />
         <span className="text-xs font-medium tracking-tight">设置</span>

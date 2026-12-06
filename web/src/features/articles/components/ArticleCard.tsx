@@ -26,12 +26,12 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
   return (
     <div
       onClick={onSelect}
-      className={`group relative mx-2.5 my-1.5 p-3.5 rounded-container border transition-all duration-fast ease-astryx cursor-pointer ${
+      className={`group relative mx-2.5 my-1.5 p-3.5 rounded-container apple-squircle border apple-press cursor-pointer ${
         isSelected
-          ? 'bg-theme-accent-subtle border-theme-accent shadow-low ring-1 ring-theme-accent/40'
+          ? 'bg-theme-accent-subtle border-theme-accent shadow-apple-card'
           : isRead
-          ? 'bg-theme-card/60 border-theme-border-subtle opacity-75 hover:opacity-100 hover:bg-theme-card'
-          : 'bg-theme-card border-theme-border-subtle hover:border-theme-border-muted shadow-low'
+          ? 'bg-theme-card-read border-theme-border-subtle opacity-80 hover:opacity-100 hover:bg-theme-card'
+          : 'bg-theme-card border-theme-border-subtle hover:border-theme-border-emphasized shadow-apple-card'
       }`}
     >
       {/* Top Meta */}
@@ -97,7 +97,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
         </div>
 
         {article.coverImage && sanitizeUrl(article.coverImage) !== '#' && (
-          <div className="w-16 h-16 rounded-element overflow-hidden bg-theme-subtle border border-theme-border-subtle shrink-0 self-start">
+          <div className="w-16 h-16 rounded-inner overflow-hidden bg-theme-subtle border border-theme-border-subtle shrink-0 self-start">
             <img
               src={sanitizeUrl(article.coverImage)}
               alt=""

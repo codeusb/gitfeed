@@ -11,8 +11,7 @@ export const DEFAULT_SETTINGS: MobileSettings = {
   dataSourceUrl: DEFAULT_MOBILE_DATA_URL,
   githubToken: '',
   githubRepo: DEFAULT_GITHUB_REPO,
-  theme: 'dark',
-  palette: 'orange',
+  theme: 'light',
   fontSize: 'md',
   autoMarkReadOnOpen: true,
 };

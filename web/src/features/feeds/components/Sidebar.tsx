@@ -65,7 +65,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <aside className="w-full md:w-64 lg:w-72 h-full flex flex-col bg-theme-surface border-r border-theme-border-subtle text-theme-text-primary select-none transition-colors duration-fast ease-astryx">
+    <aside className="w-full md:w-64 lg:w-72 h-full flex flex-col bg-theme-surface border-r border-theme-border-subtle text-theme-text-primary select-none transition-colors duration-fast ease-apple">
       {/* Brand Header */}
       <div className="p-4 border-b border-theme-border-subtle flex items-center justify-between">
         <div className="flex items-center space-x-2.5">
@@ -89,7 +89,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClick={onRefresh}
           disabled={isRefreshing}
           title="Refresh feeds"
-          className="p-2 rounded-element hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary transition-all duration-fast ease-astryx"
+          className="p-2 rounded-full hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary apple-press"
         >
           <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-theme-accent' : ''}`} />
         </button>
@@ -99,7 +99,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="px-3 pt-3 pb-2 space-y-1">
         <button
           onClick={() => handleSelect({ type: 'unread', title: '未读文章' })}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-element text-sm font-medium transition-all duration-fast ease-astryx ${
+          className={`w-full flex items-center justify-between px-3.5 py-2 rounded-full text-sm font-medium apple-press ${
             currentSelection.type === 'unread'
               ? 'bg-theme-accent text-theme-accent-contrast shadow-low'
               : 'hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary'
@@ -124,7 +124,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         <button
           onClick={() => handleSelect({ type: 'all', title: '全部文章' })}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-element text-sm font-medium transition-all duration-fast ease-astryx ${
+          className={`w-full flex items-center justify-between px-3.5 py-2 rounded-full text-sm font-medium apple-press ${
             currentSelection.type === 'all'
               ? 'bg-theme-accent text-theme-accent-contrast shadow-low'
               : 'hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary'
@@ -138,7 +138,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         <button
           onClick={() => handleSelect({ type: 'starred', title: '星标收藏' })}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-element text-sm font-medium transition-all duration-fast ease-astryx ${
+          className={`w-full flex items-center justify-between px-3.5 py-2 rounded-full text-sm font-medium apple-press ${
             currentSelection.type === 'starred'
               ? 'bg-theme-accent text-theme-accent-contrast shadow-low'
               : 'hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary'
@@ -190,7 +190,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           return (
             <div key={category.id} className="space-y-0.5">
               <div
-                className={`group flex items-center justify-between px-2.5 py-1.5 rounded-element text-xs font-semibold cursor-pointer transition-all duration-fast ease-astryx ${
+                className={`group flex items-center justify-between px-2.5 py-1.5 rounded-element text-xs font-semibold cursor-pointer transition-all duration-fast ease-apple ${
                   isCategorySelected
                     ? 'bg-theme-accent-subtle text-theme-accent'
                     : 'text-theme-text-secondary hover:bg-theme-subtle hover:text-theme-text-primary'
@@ -238,7 +238,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       <button
                         key={feed.id}
                         onClick={() => handleSelect({ type: 'feed', id: feed.id, title: feed.title })}
-                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-element text-xs transition-all duration-fast ease-astryx ${
+                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-element text-xs transition-all duration-fast ease-apple ${
                           isFeedSelected
                             ? 'bg-theme-accent-subtle text-theme-accent font-semibold'
                             : 'text-theme-text-secondary hover:bg-theme-subtle hover:text-theme-text-primary'
@@ -274,7 +274,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onMarkAllRead();
             }}
             disabled={isRefreshing}
-            className="flex items-center space-x-1.5 px-2 py-1.5 rounded-element hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary disabled:opacity-50 transition-all duration-fast ease-astryx"
+            className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-full hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary disabled:opacity-50 apple-press"
             title="全部标为已读"
           >
             <CheckCheck className="w-3.5 h-3.5 text-theme-success" />
@@ -284,7 +284,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="flex items-center space-x-1">
             <button
               onClick={onToggleTheme}
-              className="p-1.5 rounded-element hover:bg-theme-subtle hover:text-theme-text-primary transition-all duration-fast ease-astryx"
+              className="p-1.5 rounded-full hover:bg-theme-subtle hover:text-theme-text-primary apple-press"
               title="切换主题 (日间 / 夜间)"
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
@@ -292,7 +292,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             <button
               onClick={onOpenSettings}
-              className="p-1.5 rounded-element hover:bg-theme-subtle hover:text-theme-text-primary transition-all duration-fast ease-astryx"
+              className="p-1.5 rounded-full hover:bg-theme-subtle hover:text-theme-text-primary apple-press"
               title="设置"
             >
               <Settings className="w-4 h-4" />

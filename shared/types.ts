@@ -60,14 +60,12 @@ export interface FeedStats {
 }
 
 export type ThemeMode = 'dark' | 'light' | 'system';
-export type ColorPalette = 'orange' | 'blue' | 'purple' | 'green' | 'monochrome';
 
 export interface BaseAppSettings {
   dataSourceUrl: string;
   githubToken: string;
   githubRepo: string;
   theme: ThemeMode;
-  palette?: ColorPalette;
   autoMarkReadOnOpen: boolean;
 }
 

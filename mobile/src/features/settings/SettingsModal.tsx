@@ -10,7 +10,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { MobileSettings, ThemeMode, ColorPalette } from '../../types';
+import { MobileSettings, ThemeMode } from '../../types';
 import { CURRENT_VERSION } from './updateService';
 import { useTheme } from '../../theme';
 import { useSettingsModal } from './useSettingsModal';
@@ -68,19 +68,19 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           style={styles.scroll}
           contentContainerStyle={[styles.content, { paddingBottom: Math.max(insets.bottom, 16) + 24 }]}
         >
-          {/* Section 1: Appearance & Tokens */}
+          {/* Section 1: Appearance */}
           <View style={[styles.section, { backgroundColor: tokens.bgCard, borderColor: tokens.borderSubtle }]}>
-            <Text style={[styles.sectionTitle, { color: tokens.textPrimary }]}>外观与主题色系 (Astryx Tokens)</Text>
+            <Text style={[styles.sectionTitle, { color: tokens.textPrimary }]}>外观显示</Text>
             <Text style={[styles.sectionDesc, { color: tokens.textSecondary }]}>
-              完全支持日间/夜间模式及未来多色系动态切换。
+              支持浅色、深色模式以及跟随系统外观切换。
             </Text>
 
             {/* Mode selection */}
             <Text style={[styles.label, { color: tokens.textPrimary }]}>显示模式 (Theme Mode)</Text>
             <View style={styles.modeRow}>
               {[
-                { id: 'dark', label: '深色', icon: Moon },
                 { id: 'light', label: '浅色', icon: Sun },
+                { id: 'dark', label: '深色', icon: Moon },
                 { id: 'system', label: '系统', icon: Laptop },
               ].map((m) => {
                 const IconComponent = m.icon;
@@ -107,43 +107,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       ]}
                     >
                       {m.label}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-
-            {/* Palette selection */}
-            <Text style={[styles.label, { color: tokens.textPrimary, marginTop: 14 }]}>
-              强调色系 (Accent Palette)
-            </Text>
-            <View style={styles.paletteRow}>
-              {[
-                { id: 'orange', name: '暖橙', color: '#EB6E00' },
-                { id: 'blue', name: '蔚蓝', color: '#0064E0' },
-                { id: 'purple', name: '极光紫', color: '#5B08D8' },
-                { id: 'green', name: '翡翠绿', color: '#0D8626' },
-                { id: 'monochrome', name: '黑白', color: tokens.isDark ? '#DFE2E5' : '#0A1317' },
-              ].map((p) => {
-                const isSelected = (formData.palette || 'orange') === p.id;
-                return (
-                  <TouchableOpacity
-                    key={p.id}
-                    onPress={() => setFormData({ ...formData, palette: p.id as ColorPalette })}
-                    style={[
-                      styles.paletteBtn,
-                      { borderColor: tokens.borderSubtle },
-                      isSelected && { borderColor: tokens.accent, backgroundColor: tokens.accentSubtle },
-                    ]}
-                  >
-                    <View style={[styles.paletteDot, { backgroundColor: p.color }]} />
-                    <Text
-                      style={[
-                        styles.paletteText,
-                        { color: isSelected ? tokens.accent : tokens.textSecondary },
-                      ]}
-                    >
-                      {p.name}
                     </Text>
                   </TouchableOpacity>
                 );
@@ -382,28 +345,6 @@ const styles = StyleSheet.create({
   },
   modeBtnText: {
     fontSize: 12,
-    fontWeight: '600',
-  },
-  paletteRow: {
-    flexDirection: 'row',
-    gap: 6,
-    marginTop: 4,
-  },
-  paletteBtn: {
-    flex: 1,
-    alignItems: 'center',
-    paddingVertical: 8,
-    borderRadius: 12,
-    borderWidth: 1,
-    gap: 4,
-  },
-  paletteDot: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-  },
-  paletteText: {
-    fontSize: 10,
     fontWeight: '600',
   },
   fontSizeRow: {

@@ -6,7 +6,6 @@ export type {
   ArticleDetail,
   FeedStatusRecord,
   FeedStats,
-  ColorPalette,
   ThemeMode,
   FilterMode,
   SelectionType,

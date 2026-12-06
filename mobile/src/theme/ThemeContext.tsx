@@ -1,26 +1,23 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { useColorScheme } from 'react-native';
-import { ThemeMode, ColorPalette, ThemeTokens, getThemeTokens } from './tokens';
+import { ThemeMode, ThemeTokens, getThemeTokens } from './tokens';
 
 interface ThemeContextValue {
   tokens: ThemeTokens;
   mode: ThemeMode;
-  palette: ColorPalette;
   isDark: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  tokens: getThemeTokens(true, 'orange'),
-  mode: 'dark',
-  palette: 'orange',
-  isDark: true,
+  tokens: getThemeTokens(false),
+  mode: 'light',
+  isDark: false,
 });
 
 export const ThemeProvider: React.FC<{
   mode?: ThemeMode;
-  palette?: ColorPalette;
   children: React.ReactNode;
-}> = ({ mode = 'dark', palette = 'orange', children }) => {
+}> = ({ mode = 'light', children }) => {
   const systemScheme = useColorScheme();
 
   const isDark = useMemo(() => {
@@ -31,11 +28,11 @@ export const ThemeProvider: React.FC<{
   }, [mode, systemScheme]);
 
   const tokens = useMemo(() => {
-    return getThemeTokens(isDark, (palette as ColorPalette) || 'orange');
-  }, [isDark, palette]);
+    return getThemeTokens(isDark);
+  }, [isDark]);
 
   return (
-    <ThemeContext.Provider value={{ tokens, mode, palette, isDark }}>
+    <ThemeContext.Provider value={{ tokens, mode, isDark }}>
       {children}
     </ThemeContext.Provider>
   );

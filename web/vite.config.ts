@@ -10,10 +10,12 @@ function gitfeedDataPlugin() {
     configureServer(server: any) {
       // In dev mode, serve requests to /data/... from root ../data/...
       server.middlewares.use((req: any, res: any, next: any) => {
-        if (req.url && (req.url.startsWith('/data/') || req.url.startsWith('./data/'))) {
-          const cleanUrl = req.url.replace(/^\.?\/data\//, '');
-          const filePath = path.resolve(__dirname, '../data', cleanUrl);
-          if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+        const urlWithoutQuery = req.url ? req.url.split('?')[0] : '';
+        if (urlWithoutQuery && (urlWithoutQuery.startsWith('/data/') || urlWithoutQuery.startsWith('./data/'))) {
+          const cleanUrl = urlWithoutQuery.replace(/^\.?\/data\//, '');
+          const dataRoot = path.resolve(__dirname, '../data');
+          const filePath = path.resolve(dataRoot, cleanUrl);
+          if (filePath.startsWith(dataRoot + path.sep) && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
             res.setHeader('Content-Type', 'application/json; charset=utf-8');
             res.setHeader('Access-Control-Allow-Origin', '*');
             return fs.createReadStream(filePath).pipe(res);

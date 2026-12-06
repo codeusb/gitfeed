@@ -55,9 +55,9 @@ export const ArticleList: React.FC<ArticleListProps> = ({
   const headerTitle = currentSelection.title || '全部文章';
 
   return (
-    <div className="flex-1 md:w-80 lg:w-96 md:flex-initial h-full flex flex-col bg-theme-page border-r border-theme-border-subtle select-none transition-colors duration-fast ease-astryx">
-      {/* Header */}
-      <div className="p-3 border-b border-theme-border-subtle bg-theme-surface/85 backdrop-blur-md space-y-2.5">
+    <div className="flex-1 md:w-80 lg:w-96 md:flex-initial h-full flex flex-col bg-theme-page border-r border-theme-border-subtle select-none transition-colors duration-fast ease-apple">
+      {/* Header (Liquid Glass Sticky Bar) */}
+      <div className="p-3 apple-glass shadow-none border-x-0 border-t-0 z-sticky space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2 min-w-0">
             <button
@@ -82,7 +82,7 @@ export const ArticleList: React.FC<ArticleListProps> = ({
             <button
               onClick={handleMarkAllClick}
               disabled={isMarkingAll}
-              className="text-xs flex items-center space-x-1 text-theme-text-secondary hover:text-theme-accent disabled:opacity-50 disabled:cursor-not-allowed py-1 px-2 rounded-element hover:bg-theme-subtle transition-all duration-fast ease-astryx shrink-0"
+              className="text-xs flex items-center space-x-1 text-theme-text-secondary hover:text-theme-accent disabled:opacity-50 disabled:cursor-not-allowed py-1 px-2.5 rounded-full hover:bg-theme-subtle apple-press shrink-0"
               title="将当前列表全部标为已读"
             >
               <CheckCheck className="w-3.5 h-3.5" />
@@ -101,7 +101,7 @@ export const ArticleList: React.FC<ArticleListProps> = ({
             placeholder="搜索文章或作者 (按 / 聚焦)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-8 py-2 text-xs rounded-element bg-theme-card border border-theme-border-subtle focus:border-theme-accent focus:ring-1 focus:ring-theme-accent/40 text-theme-text-primary placeholder:text-theme-text-muted outline-none transition-all duration-fast ease-astryx"
+            className="w-full pl-9 pr-8 py-2 text-xs rounded-full bg-theme-input border border-theme-border-subtle apple-focus-ring text-theme-text-primary placeholder:text-theme-text-muted transition-all duration-fast ease-apple"
           />
           {searchQuery && (
             <button
@@ -115,12 +115,12 @@ export const ArticleList: React.FC<ArticleListProps> = ({
         </div>
 
         {/* Filter pills */}
-        <div className="flex items-center space-x-1 bg-theme-subtle p-1 rounded-element text-xs font-medium border border-theme-border-subtle">
+        <div className="flex items-center space-x-1 bg-theme-subtle p-1 rounded-full text-xs font-medium border border-theme-border-subtle">
           {(['all', 'unread', 'starred'] as FilterMode[]).map((mode) => (
             <button
               key={mode}
               onClick={() => setFilterMode(mode)}
-              className={`flex-1 py-1 rounded-inner transition-all duration-fast ease-astryx capitalize ${
+              className={`flex-1 py-1 rounded-full apple-press capitalize ${
                 filterMode === mode
                   ? 'bg-theme-card text-theme-text-primary shadow-low font-semibold'
                   : 'text-theme-text-secondary hover:text-theme-text-primary'
@@ -153,14 +153,23 @@ export const ArticleList: React.FC<ArticleListProps> = ({
             ))}
           </div>
         ) : error && articles.length === 0 ? (
-          <div className="h-64 flex flex-col items-center justify-center p-6 text-center text-theme-text-muted">
-            <AlertCircle className="w-10 h-10 stroke-[1.5] mb-3 text-theme-error/80" />
-            <p className="text-sm font-medium text-theme-text-primary">加载文章失败</p>
-            <p className="text-xs text-theme-text-muted mt-1 max-w-xs break-words">{error}</p>
+          <div className="py-14 px-6 flex flex-col items-center justify-center text-center">
+            <div className="w-11 h-11 rounded-full bg-theme-card border border-theme-border-subtle shadow-apple-card flex items-center justify-center mb-3.5">
+              <AlertCircle className="w-4 h-4 stroke-[2] text-theme-error" />
+            </div>
+            <p className="text-[15px] font-semibold tracking-tight text-theme-text-primary">
+              加载文章失败
+            </p>
+            <p
+              className="text-xs text-theme-text-secondary mt-1.5 max-w-[240px] leading-relaxed line-clamp-3 break-words"
+              title={error}
+            >
+              {error}
+            </p>
             {onRetry && (
               <button
                 onClick={onRetry}
-                className="mt-4 inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-element bg-theme-subtle hover:bg-theme-subtle-hover text-xs font-medium text-theme-text-primary transition-colors"
+                className="mt-5 inline-flex items-center space-x-1.5 px-5 py-2 rounded-full bg-theme-accent hover:bg-theme-accent-hover text-theme-accent-contrast text-xs font-semibold shadow-low apple-press"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>重新加载</span>

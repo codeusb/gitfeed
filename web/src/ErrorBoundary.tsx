@@ -39,29 +39,34 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (this.state.hasError) {
       return (
         <div className="flex-1 h-full min-h-[240px] flex flex-col items-center justify-center p-6 text-center bg-theme-page text-theme-text-primary">
-          <div className="w-12 h-12 rounded-container bg-theme-error/10 text-theme-error flex items-center justify-center mb-3">
-            <AlertTriangle className="w-6 h-6" />
-          </div>
-          <h3 className="text-base font-bold mb-1">
-            {this.props.fallbackTitle || '页面渲染出现异常'}
-          </h3>
-          <p className="text-xs text-theme-text-muted max-w-md mb-4 break-words">
-            {this.state.errorMessage}
-          </p>
-          <div className="flex items-center space-x-2">
-            <button
-              onClick={this.handleReset}
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-element bg-theme-subtle hover:bg-theme-subtle-hover text-xs font-medium transition-colors"
+          <div className="max-w-sm w-full p-6 rounded-sheet apple-squircle bg-theme-card border border-theme-border-subtle shadow-apple-card flex flex-col items-center">
+            <div className="w-11 h-11 rounded-full bg-theme-subtle border border-theme-border-subtle flex items-center justify-center mb-3.5 text-theme-error">
+              <AlertTriangle className="w-4 h-4 stroke-[2]" />
+            </div>
+            <h3 className="text-[15px] font-semibold mb-1.5 tracking-tight">
+              {this.props.fallbackTitle || '页面渲染出现异常'}
+            </h3>
+            <p
+              className="text-xs text-theme-text-secondary max-w-xs mb-5 break-words leading-relaxed line-clamp-3"
+              title={this.state.errorMessage}
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>重试渲染</span>
-            </button>
-            <button
-              onClick={() => window.location.reload()}
-              className="px-4 py-2 rounded-element bg-theme-accent text-theme-accent-contrast text-xs font-medium hover:bg-theme-accent-hover transition-colors"
-            >
-              刷新页面
-            </button>
+              {this.state.errorMessage}
+            </p>
+            <div className="flex items-center space-x-2.5">
+              <button
+                onClick={this.handleReset}
+                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-theme-subtle hover:bg-theme-subtle-hover border border-theme-border-subtle text-xs font-semibold apple-press"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>重试渲染</span>
+              </button>
+              <button
+                onClick={() => window.location.reload()}
+                className="px-4 py-2 rounded-full bg-theme-accent text-theme-accent-contrast text-xs font-semibold hover:bg-theme-accent-hover shadow-low apple-press"
+              >
+                刷新页面
+              </button>
+            </div>
           </div>
         </div>
       );

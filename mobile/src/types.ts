@@ -7,7 +7,6 @@ export type {
   FeedStatusRecord,
   FeedStats,
   ThemeMode,
-  ColorPalette,
   FilterMode,
   SelectionType,
   ViewSelection,

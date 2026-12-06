@@ -1,6 +1,6 @@
 import React from 'react';
 import { X, Save, RefreshCw, Key, Database, Sliders, CheckCircle2, AlertCircle, Moon, Sun, Laptop } from 'lucide-react';
-import { UserSettings, ThemeMode, ColorPalette } from '../../types';
+import { UserSettings, ThemeMode } from '../../types';
 import { useSettingsModal } from './useSettingsModal';
 
 interface SettingsModalProps {
@@ -30,7 +30,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-modal flex items-center justify-center p-4 bg-theme-overlay backdrop-blur-md animate-in fade-in duration-fast">
-      <div className="w-full max-w-lg bg-theme-modal rounded-container shadow-high border border-theme-border-subtle overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-lg apple-glass-elevated rounded-sheet apple-squircle overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="px-6 py-4 border-b border-theme-border-subtle flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
@@ -61,7 +61,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               placeholder="默认相对路径: ./data"
               value={formData.dataSourceUrl}
               onChange={(e) => setFormData({ ...formData, dataSourceUrl: e.target.value })}
-              className="w-full px-3 py-2 rounded-element bg-theme-input border border-theme-border-subtle text-xs text-theme-text-primary focus:border-theme-accent focus:ring-1 focus:ring-theme-accent/40 focus:outline-none transition-all duration-fast"
+              className="w-full px-3 py-2 rounded-element bg-theme-input border border-theme-border-subtle text-xs text-theme-text-primary apple-focus-ring transition-all duration-fast"
             />
           </div>
 
@@ -87,7 +87,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   placeholder="例如: yourname/gitfeed"
                   value={formData.githubRepo}
                   onChange={(e) => setFormData({ ...formData, githubRepo: e.target.value })}
-                  className="w-full px-3 py-2 rounded-element bg-theme-input border border-theme-border-subtle text-xs text-theme-text-primary focus:border-theme-accent focus:ring-1 focus:ring-theme-accent/40 focus:outline-none transition-all duration-fast"
+                  className="w-full px-3 py-2 rounded-element bg-theme-input border border-theme-border-subtle text-xs text-theme-text-primary apple-focus-ring transition-all duration-fast"
                 />
                 <p className="text-xs text-theme-text-muted mt-1">
                   提示：Web 端与移动端填写的仓库名必须完全相同，才能共享同一个同步状态。
@@ -103,7 +103,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   placeholder="github_pat_..."
                   value={formData.githubToken}
                   onChange={(e) => setFormData({ ...formData, githubToken: e.target.value })}
-                  className="w-full px-3 py-2 rounded-element bg-theme-input border border-theme-border-subtle text-xs text-theme-text-primary focus:border-theme-accent focus:ring-1 focus:ring-theme-accent/40 focus:outline-none font-mono transition-all duration-fast"
+                  className="w-full px-3 py-2 rounded-element bg-theme-input border border-theme-border-subtle text-xs text-theme-text-primary apple-focus-ring font-mono transition-all duration-fast"
                 />
                 <p className="text-xs text-theme-text-muted mt-1">
                   提示：Web 端与移动端可填入完全相同的 PAT，两端享有后台自动双向静默同步。
@@ -115,7 +115,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   type="button"
                   onClick={handleManualSync}
                   disabled={syncStatus.loading || !formData.githubToken || !formData.githubRepo}
-                  className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-element text-xs font-semibold bg-theme-subtle hover:bg-theme-subtle-hover text-theme-text-primary disabled:opacity-40 transition-all duration-fast"
+                  className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-theme-subtle hover:bg-theme-subtle-hover border border-theme-border-subtle text-theme-text-primary disabled:opacity-40 apple-press"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${syncStatus.loading ? 'animate-spin' : ''}`} />
                   <span>立即同步远程已读状态</span>
@@ -135,9 +135,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           <div className="h-[1px] bg-theme-border-subtle" />
 
-          {/* Section 3: Appearance & Tokenized Palette */}
+          {/* Section 3: Appearance */}
           <div className="space-y-4">
-            <span className="text-theme-text-primary font-semibold block">外观与颜色色系 (Astryx Tokens)</span>
+            <span className="text-theme-text-primary font-semibold block">外观显示</span>
 
             {/* Mode selection */}
             <div>
@@ -146,8 +146,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </label>
               <div className="grid grid-cols-3 gap-2">
                 {([
-                  { id: 'dark', label: '深色模式', icon: Moon },
                   { id: 'light', label: '浅色模式', icon: Sun },
+                  { id: 'dark', label: '深色模式', icon: Moon },
                   { id: 'system', label: '跟随系统', icon: Laptop },
                 ] as { id: ThemeMode; label: string; icon: typeof Moon }[]).map((m) => {
                   const IconComp = m.icon;
@@ -164,44 +164,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     >
                       <IconComp className="w-3.5 h-3.5" />
                       <span>{m.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Palette selection */}
-            <div>
-              <label className="text-xs text-theme-text-secondary block mb-2 font-medium">
-                强调色系 (Accent Palette)
-              </label>
-              <div className="grid grid-cols-5 gap-2">
-                {([
-                  { id: 'orange', name: '暖橙', color: '#EB6E00' },
-                  { id: 'blue', name: '蔚蓝', color: '#0064E0' },
-                  { id: 'purple', name: '极光紫', color: '#5B08D8' },
-                  { id: 'green', name: '翡翠绿', color: '#0D8626' },
-                  { id: 'monochrome', name: '黑白', color: '#0A1317' },
-                ] as { id: ColorPalette; name: string; color: string }[]).map((p) => {
-                  const isSelected = (formData.palette || 'orange') === p.id;
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setFormData({ ...formData, palette: p.id })}
-                      className={`flex flex-col items-center gap-1.5 p-2 rounded-element border transition-all duration-fast ${
-                        isSelected
-                          ? 'border-theme-accent bg-theme-subtle'
-                          : 'border-theme-border-subtle hover:bg-theme-subtle/50'
-                      }`}
-                    >
-                      <span
-                        className="w-5 h-5 rounded-full border border-theme-border-subtle shadow-low"
-                        style={{ backgroundColor: p.color }}
-                      />
-                      <span className="text-xs font-medium text-theme-text-primary">
-                        {p.name}
-                      </span>
                     </button>
                   );
                 })}
@@ -231,13 +193,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         <div className="px-6 py-3.5 border-t border-theme-border-subtle bg-theme-subtle/50 flex items-center justify-end space-x-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-element text-xs font-semibold text-theme-text-secondary hover:bg-theme-subtle transition-all duration-fast"
+            className="px-4 py-2 rounded-full text-xs font-semibold text-theme-text-secondary hover:bg-theme-subtle apple-press"
           >
             取消
           </button>
           <button
             onClick={handleSave}
-            className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-element text-xs font-semibold bg-theme-accent hover:bg-theme-accent-hover text-theme-accent-contrast shadow-low transition-all duration-fast ease-astryx"
+            className="inline-flex items-center space-x-1.5 px-5 py-2 rounded-full text-xs font-semibold bg-theme-accent hover:bg-theme-accent-hover text-theme-accent-contrast shadow-low apple-press"
           >
             <Save className="w-3.5 h-3.5" />
             <span>保存设置</span>

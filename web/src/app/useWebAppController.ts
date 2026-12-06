@@ -26,7 +26,7 @@ export function useWebAppController() {
   useEffect(() => {
     loadSettings().then((s) => {
       setSettings(s);
-      applyTheme(s.theme, s.palette);
+      applyTheme(s.theme);
       setSettingsLoaded(true);
     });
   }, [applyTheme]);
@@ -35,7 +35,7 @@ export function useWebAppController() {
     (newSettings: UserSettings) => {
       setSettings(newSettings);
       saveSettings(newSettings);
-      applyTheme(newSettings.theme, newSettings.palette);
+      applyTheme(newSettings.theme);
     },
     [applyTheme]
   );

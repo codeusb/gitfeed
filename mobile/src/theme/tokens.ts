@@ -1,10 +1,10 @@
 /**
  * AUTO-GENERATED FROM shared/tokens.json - DO NOT EDIT DIRECTLY!
- * To modify tokens, edit shared/tokens.json and run 'npm run gen:tokens'
+ * Apple HIG Monochrome Space Black / Silver Design Tokens
+ * To modify tokens, edit shared/tokens.json and run 'npm run tokens:gen'
  */
 
 export type ThemeMode = 'dark' | 'light' | 'system';
-export type ColorPalette = 'orange' | 'blue' | 'purple' | 'green' | 'monochrome';
 
 export interface ThemeTokens {
   isDark: boolean;
@@ -30,28 +30,61 @@ export interface ThemeTokens {
   statusInfo: string;
 }
 
+export const APPLE_RADII = {
+  none: 0,
+  xs: 8,
+  sm: 12,
+  md: 16,
+  lg: 24,
+  xl: 28,
+  capsule: 9999,
+} as const;
+
+/** @deprecated Use APPLE_RADII instead */
 export const ASTRYX_RADII = {
   none: 0,
-  inner: 4,
-  element: 8,
-  container: 12,
+  inner: 8,
+  element: 12,
+  container: 16,
   page: 28,
   full: 9999,
 } as const;
 
-export const ASTRYX_FONT_SIZES = {
-  xs: 10,
-  sm: 12,
-  base: 14,
-  lg: 17,
-  xl: 20,
-  '2xl': 24,
+export const APPLE_FONT_SIZES = {
+  caption2: 11,
+  caption1: 12,
+  footnote: 13,
+  subhead: 15,
+  callout: 16,
+  body: 17,
+  headline: 17,
+  title3: 20,
+  title2: 22,
+  title1: 28,
+  largeTitle: 34,
 } as const;
 
+/** @deprecated Use APPLE_FONT_SIZES instead */
+export const ASTRYX_FONT_SIZES = {
+  xs: 11,
+  sm: 12,
+  base: 15,
+  lg: 17,
+  xl: 20,
+  '2xl': 22,
+} as const;
+
+export const APPLE_CONTROL_HEIGHTS = {
+  compact: 34,
+  regular: 42,
+  touch: 44,
+} as const;
+
+/** @deprecated Use APPLE_CONTROL_HEIGHTS instead */
 export const ASTRYX_CONTROL_HEIGHTS = {
-  sm: 28,
-  md: 32,
-  lg: 36,
+  sm: 34,
+  md: 42,
+  lg: 44,
 } as const;
 
 export const ASTRYX_Z_INDEX = {
@@ -65,147 +98,80 @@ export const ASTRYX_Z_INDEX = {
 export const SHARED_TOKENS = {
   "theme": {
     "light": {
-      "bgPage": "#F1F4F7",
+      "bgPage": "#F5F5F7",
       "bgSurface": "#FFFFFF",
       "bgCard": "#FFFFFF",
-      "bgCardHover": "#0536590C",
-      "bgCardRead": "#F1F4F7",
-      "bgSubtle": "#0536590C",
-      "bgSubtleHover": "#05365919",
+      "bgCardHover": "rgba(29, 29, 31, 0.04)",
+      "bgCardRead": "#F7F7FA",
+      "bgSubtle": "#F7F7FA",
+      "bgSubtleHover": "#EFEFF4",
       "bgInput": "#FFFFFF",
-      "bgOverlay": "#01122866",
+      "bgOverlay": "rgba(0, 0, 0, 0.28)",
       "bgModal": "#FFFFFF",
-      "borderSubtle": "#05365919",
-      "borderMuted": "#878D95",
-      "borderEmphasized": "#CCD3DB",
-      "textPrimary": "#0A1317",
-      "textSecondary": "#445564",
-      "textMuted": "#4E606F",
-      "textDisabled": "#A4B0BC",
-      "statusSuccess": "#0D8626",
-      "statusWarning": "#E9AF08",
-      "statusError": "#E3193B",
-      "statusInfo": "#0064E0",
+      "borderSubtle": "rgba(29, 29, 31, 0.12)",
+      "borderMuted": "#AEAEB2",
+      "borderEmphasized": "rgba(29, 29, 31, 0.24)",
+      "textPrimary": "#1D1D1F",
+      "textSecondary": "rgba(29, 29, 31, 0.62)",
+      "textMuted": "rgba(29, 29, 31, 0.48)",
+      "textDisabled": "rgba(29, 29, 31, 0.32)",
+      "statusSuccess": "#248A3D",
+      "statusWarning": "#B25000",
+      "statusError": "#D70015",
+      "statusInfo": "#1D1D1F",
       "statusBar": "dark-content"
     },
     "dark": {
-      "bgPage": "#111112",
-      "bgSurface": "#1F1F22",
-      "bgCard": "#1F1F22",
-      "bgCardHover": "#28292C",
-      "bgCardRead": "#1111127F",
-      "bgSubtle": "#FFFFFF0C",
-      "bgSubtleHover": "#FFFFFF19",
-      "bgInput": "#111112",
-      "bgOverlay": "#11111299",
-      "bgModal": "#28292C",
-      "borderSubtle": "#F2F4F619",
-      "borderMuted": "#666A70",
-      "borderEmphasized": "#494D53",
-      "textPrimary": "#DFE2E5",
-      "textSecondary": "#B0B5BB",
-      "textMuted": "#AAAFB5",
-      "textDisabled": "#6F747C",
-      "statusSuccess": "#0D8626",
-      "statusWarning": "#F2C00B",
-      "statusError": "#F5394F",
-      "statusInfo": "#0064E0",
+      "bgPage": "#000000",
+      "bgSurface": "#1C1C1E",
+      "bgCard": "#1C1C1E",
+      "bgCardHover": "#2C2C2E",
+      "bgCardRead": "#161618",
+      "bgSubtle": "#2C2C2E",
+      "bgSubtleHover": "#3A3A3C",
+      "bgInput": "#1C1C1E",
+      "bgOverlay": "rgba(0, 0, 0, 0.62)",
+      "bgModal": "#1C1C1E",
+      "borderSubtle": "rgba(255, 255, 255, 0.14)",
+      "borderMuted": "#636366",
+      "borderEmphasized": "rgba(255, 255, 255, 0.26)",
+      "textPrimary": "#F5F5F7",
+      "textSecondary": "rgba(245, 245, 247, 0.64)",
+      "textMuted": "rgba(245, 245, 247, 0.48)",
+      "textDisabled": "rgba(245, 245, 247, 0.34)",
+      "statusSuccess": "#30D158",
+      "statusWarning": "#FF9F0A",
+      "statusError": "#FF453A",
+      "statusInfo": "#F5F5F7",
       "statusBar": "light-content"
     }
   },
   "palettes": {
-    "orange": {
-      "name": "暖橙 (Astryx Orange)",
-      "light": {
-        "primary": "#EB6E00",
-        "hover": "#E9690B",
-        "subtle": "#F2790233",
-        "border": "#EB6E00",
-        "contrast": "#FFFFFF"
-      },
-      "dark": {
-        "primary": "#FB8C00",
-        "hover": "#FDB876",
-        "subtle": "#F2790233",
-        "border": "#B34A01",
-        "contrast": "#FFFFFF"
-      }
-    },
-    "blue": {
-      "name": "电光蓝 (Astryx Blue)",
-      "light": {
-        "primary": "#0064E0",
-        "hover": "#042F97",
-        "subtle": "#0082FB33",
-        "border": "#0064E0",
-        "contrast": "#FFFFFF"
-      },
-      "dark": {
-        "primary": "#0171E3",
-        "hover": "#3E9EFB",
-        "subtle": "#0082FB3F",
-        "border": "#2694FE",
-        "contrast": "#FFFFFF"
-      }
-    },
-    "purple": {
-      "name": "极光紫 (Astryx Purple)",
-      "light": {
-        "primary": "#5B08D8",
-        "hover": "#3E0697",
-        "subtle": "#7952FF33",
-        "border": "#9081FF",
-        "contrast": "#FFFFFF"
-      },
-      "dark": {
-        "primary": "#7952FF",
-        "hover": "#B3B0FE",
-        "subtle": "#7952FF33",
-        "border": "#7340FE",
-        "contrast": "#FFFFFF"
-      }
-    },
-    "green": {
-      "name": "翡翠绿 (Astryx Green)",
-      "light": {
-        "primary": "#0D8626",
-        "hover": "#09441F",
-        "subtle": "#24BB5E33",
-        "border": "#0D8626",
-        "contrast": "#FFFFFF"
-      },
-      "dark": {
-        "primary": "#0D8626",
-        "hover": "#26A756",
-        "subtle": "#24BB5E33",
-        "border": "#0B991F",
-        "contrast": "#FFFFFF"
-      }
-    },
     "monochrome": {
-      "name": "极简黑白 (Monochrome)",
+      "name": "深空黑银 (Apple Monochrome)",
       "light": {
-        "primary": "#0A1317",
-        "hover": "#445564",
-        "subtle": "#0A131733",
-        "border": "#647685",
+        "primary": "#1D1D1F",
+        "hover": "#000000",
+        "subtle": "rgba(29, 29, 31, 0.08)",
+        "border": "rgba(29, 29, 31, 0.25)",
         "contrast": "#FFFFFF"
       },
       "dark": {
-        "primary": "#DFE2E5",
+        "primary": "#F5F5F7",
         "hover": "#FFFFFF",
-        "subtle": "#666A724C",
-        "border": "#748695",
-        "contrast": "#0A1317"
+        "subtle": "rgba(245, 245, 247, 0.12)",
+        "border": "rgba(245, 245, 247, 0.28)",
+        "contrast": "#000000"
       }
     }
   }
 } as const;
 
-export function getThemeTokens(isDark: boolean, palette: ColorPalette = 'orange'): ThemeTokens {
+export function getThemeTokens(isDark: boolean): ThemeTokens {
   const themeBase = isDark ? SHARED_TOKENS.theme.dark : SHARED_TOKENS.theme.light;
-  const paletteSet = SHARED_TOKENS.palettes[palette] || SHARED_TOKENS.palettes.orange;
-  const paletteTheme = isDark ? paletteSet.dark : paletteSet.light;
+  const paletteTheme = isDark
+    ? SHARED_TOKENS.palettes.monochrome.dark
+    : SHARED_TOKENS.palettes.monochrome.light;
 
   return {
     isDark,
