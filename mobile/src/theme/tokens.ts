@@ -30,54 +30,86 @@ export interface ThemeTokens {
   statusInfo: string;
 }
 
+export const ASTRYX_RADII = {
+  none: 0,
+  inner: 4,
+  element: 8,
+  container: 12,
+  page: 28,
+  full: 9999,
+} as const;
+
+export const ASTRYX_FONT_SIZES = {
+  xs: 10,
+  sm: 12,
+  base: 14,
+  lg: 17,
+  xl: 20,
+  '2xl': 24,
+} as const;
+
+export const ASTRYX_CONTROL_HEIGHTS = {
+  sm: 28,
+  md: 32,
+  lg: 36,
+} as const;
+
+export const ASTRYX_Z_INDEX = {
+  base: 0,
+  sticky: 10,
+  dropdown: 20,
+  modal: 30,
+  toast: 40,
+} as const;
+
 export const SHARED_TOKENS = {
   "theme": {
     "light": {
-      "bgPage": "#f1f1f1",
-      "bgSurface": "#ffffff",
-      "bgCard": "#ffffff",
-      "bgCardHover": "#fafafa",
-      "bgCardRead": "#f9f9f9",
-      "bgSubtle": "rgba(0, 0, 0, 0.04)",
-      "bgSubtleHover": "rgba(0, 0, 0, 0.08)",
-      "bgInput": "#ffffff",
-      "bgOverlay": "rgba(0, 0, 0, 0.6)",
-      "bgModal": "#ffffff",
-      "borderSubtle": "rgba(0, 0, 0, 0.08)",
-      "borderMuted": "rgba(0, 0, 0, 0.14)",
-      "borderEmphasized": "#d4d4d4",
-      "textPrimary": "#000000",
-      "textSecondary": "#474747",
-      "textMuted": "#737373",
-      "textDisabled": "#919191",
-      "statusSuccess": "#0B991F",
-      "statusWarning": "#e2b623",
-      "statusError": "#c9303a",
-      "statusInfo": "#0171E3",
+      "bgPage": "#F1F4F7",
+      "bgSurface": "#FFFFFF",
+      "bgCard": "#FFFFFF",
+      "bgCardHover": "#0536590C",
+      "bgCardRead": "#F1F4F7",
+      "bgSubtle": "#0536590C",
+      "bgSubtleHover": "#05365919",
+      "bgInput": "#FFFFFF",
+      "bgOverlay": "#01122866",
+      "bgModal": "#FFFFFF",
+      "borderSubtle": "#05365919",
+      "borderMuted": "#878D95",
+      "borderEmphasized": "#CCD3DB",
+      "textPrimary": "#0A1317",
+      "textSecondary": "#445564",
+      "textMuted": "#4E606F",
+      "textDisabled": "#A4B0BC",
+      "statusSuccess": "#0D8626",
+      "statusWarning": "#E9AF08",
+      "statusError": "#E3193B",
+      "statusInfo": "#0064E0",
       "statusBar": "dark-content"
     },
     "dark": {
-      "bgPage": "#1b1b1b",
-      "bgSurface": "#222222",
-      "bgCard": "#222222",
-      "bgCardHover": "#262626",
-      "bgCardRead": "#1c1c1c",
-      "bgSubtle": "rgba(255, 255, 255, 0.06)",
-      "bgSubtleHover": "rgba(255, 255, 255, 0.10)",
-      "bgInput": "#1b1b1b",
-      "bgOverlay": "rgba(0, 0, 0, 0.8)",
-      "bgModal": "#222222",
-      "borderSubtle": "rgba(255, 255, 255, 0.08)",
-      "borderMuted": "rgba(255, 255, 255, 0.14)",
-      "borderEmphasized": "#525252",
-      "textPrimary": "#ffffff",
-      "textSecondary": "#9e9e9e",
-      "textMuted": "#666666",
-      "textDisabled": "#525252",
-      "statusSuccess": "#64af4c",
-      "statusWarning": "#ffce2f",
-      "statusError": "#ff705d",
-      "statusInfo": "#5aa0f8",
+      "bgPage": "#111112",
+      "bgSurface": "#1F1F22",
+      "bgCard": "#1F1F22",
+      "bgCardHover": "#28292C",
+      "bgCardRead": "#1111127F",
+      "bgSubtle": "#FFFFFF0C",
+      "bgSubtleHover": "#FFFFFF19",
+      "bgInput": "#111112",
+      "bgOverlay": "#11111299",
+      "bgModal": "#28292C",
+      "borderSubtle": "#F2F4F619",
+      "borderMuted": "#666A70",
+      "borderEmphasized": "#494D53",
+      "textPrimary": "#DFE2E5",
+      "textSecondary": "#B0B5BB",
+      "textMuted": "#AAAFB5",
+      "textDisabled": "#6F747C",
+      "statusSuccess": "#0D8626",
+      "statusWarning": "#F2C00B",
+      "statusError": "#F5394F",
+      "statusInfo": "#0064E0",
       "statusBar": "light-content"
     }
   },
@@ -86,85 +118,85 @@ export const SHARED_TOKENS = {
       "name": "暖橙 (Astryx Orange)",
       "light": {
         "primary": "#EB6E00",
-        "hover": "#d66100",
-        "subtle": "rgba(235, 110, 0, 0.12)",
-        "border": "rgba(235, 110, 0, 0.3)",
-        "contrast": "#ffffff"
+        "hover": "#E9690B",
+        "subtle": "#F2790233",
+        "border": "#EB6E00",
+        "contrast": "#FFFFFF"
       },
       "dark": {
-        "primary": "#EB6E00",
-        "hover": "#FF7A1A",
-        "subtle": "rgba(235, 110, 0, 0.18)",
-        "border": "rgba(235, 110, 0, 0.4)",
-        "contrast": "#ffffff"
+        "primary": "#FB8C00",
+        "hover": "#FDB876",
+        "subtle": "#F2790233",
+        "border": "#B34A01",
+        "contrast": "#FFFFFF"
       }
     },
     "blue": {
-      "name": "电光蓝 (Tech Blue)",
+      "name": "电光蓝 (Astryx Blue)",
       "light": {
-        "primary": "#0171E3",
-        "hover": "#0056b3",
-        "subtle": "rgba(1, 113, 227, 0.12)",
-        "border": "rgba(1, 113, 227, 0.3)",
-        "contrast": "#ffffff"
+        "primary": "#0064E0",
+        "hover": "#042F97",
+        "subtle": "#0082FB33",
+        "border": "#0064E0",
+        "contrast": "#FFFFFF"
       },
       "dark": {
         "primary": "#0171E3",
-        "hover": "#5aa0f8",
-        "subtle": "rgba(1, 113, 227, 0.20)",
-        "border": "rgba(90, 160, 248, 0.4)",
-        "contrast": "#ffffff"
+        "hover": "#3E9EFB",
+        "subtle": "#0082FB3F",
+        "border": "#2694FE",
+        "contrast": "#FFFFFF"
       }
     },
     "purple": {
-      "name": "极光紫 (Aurora Violet)",
+      "name": "极光紫 (Astryx Purple)",
       "light": {
-        "primary": "#6B1EFD",
-        "hover": "#5312cf",
-        "subtle": "rgba(107, 30, 253, 0.12)",
-        "border": "rgba(107, 30, 253, 0.3)",
-        "contrast": "#ffffff"
+        "primary": "#5B08D8",
+        "hover": "#3E0697",
+        "subtle": "#7952FF33",
+        "border": "#9081FF",
+        "contrast": "#FFFFFF"
       },
       "dark": {
-        "primary": "#8d4eff",
-        "hover": "#a777ff",
-        "subtle": "rgba(141, 78, 255, 0.22)",
-        "border": "rgba(167, 119, 255, 0.4)",
-        "contrast": "#ffffff"
+        "primary": "#7952FF",
+        "hover": "#B3B0FE",
+        "subtle": "#7952FF33",
+        "border": "#7340FE",
+        "contrast": "#FFFFFF"
       }
     },
     "green": {
-      "name": "翡翠绿 (Emerald Green)",
+      "name": "翡翠绿 (Astryx Green)",
       "light": {
-        "primary": "#0B991F",
-        "hover": "#087317",
-        "subtle": "rgba(11, 153, 31, 0.12)",
-        "border": "rgba(11, 153, 31, 0.3)",
-        "contrast": "#ffffff"
+        "primary": "#0D8626",
+        "hover": "#09441F",
+        "subtle": "#24BB5E33",
+        "border": "#0D8626",
+        "contrast": "#FFFFFF"
       },
       "dark": {
-        "primary": "#22c55e",
-        "hover": "#4ade80",
-        "subtle": "rgba(34, 197, 94, 0.20)",
-        "border": "rgba(74, 222, 128, 0.4)",
-        "contrast": "#ffffff"
+        "primary": "#0D8626",
+        "hover": "#26A756",
+        "subtle": "#24BB5E33",
+        "border": "#0B991F",
+        "contrast": "#FFFFFF"
       }
     },
     "monochrome": {
       "name": "极简黑白 (Monochrome)",
       "light": {
-        "primary": "#1b1b1b",
-        "hover": "#000000",
-        "subtle": "rgba(0, 0, 0, 0.08)",
-        "border": "rgba(0, 0, 0, 0.2)",
-        "contrast": "#ffffff"
+        "primary": "#0A1317",
+        "hover": "#445564",
+        "subtle": "#0A131733",
+        "border": "#647685",
+        "contrast": "#FFFFFF"
       },
       "dark": {
-        "primary": "#f1f1f1",
-        "hover": "#ffffff",
-        "subtle": "rgba(255, 255, 255, 0.14)",
-        "border": "rgba(255, 255, 255, 0.3)",
-        "contrast": "#111111"
+        "primary": "#DFE2E5",
+        "hover": "#FFFFFF",
+        "subtle": "#666A724C",
+        "border": "#748695",
+        "contrast": "#0A1317"
       }
     }
   }

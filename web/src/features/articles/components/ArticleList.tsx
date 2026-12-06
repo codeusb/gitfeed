@@ -55,25 +55,25 @@ export const ArticleList: React.FC<ArticleListProps> = ({
   const headerTitle = currentSelection.title || '全部文章';
 
   return (
-    <div className="flex-1 md:w-80 lg:w-96 md:flex-initial h-full flex flex-col bg-theme-page border-r border-theme-subtle select-none transition-colors duration-175 ease-astryx">
+    <div className="flex-1 md:w-80 lg:w-96 md:flex-initial h-full flex flex-col bg-theme-page border-r border-theme-border-subtle select-none transition-colors duration-fast ease-astryx">
       {/* Header */}
-      <div className="p-3 border-b border-theme-subtle bg-theme-surface/85 backdrop-blur-md space-y-2.5">
+      <div className="p-3 border-b border-theme-border-subtle bg-theme-surface/85 backdrop-blur-md space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2 min-w-0">
             <button
               onClick={onOpenMobileDrawer}
-              className="md:hidden p-1.5 rounded-xl hover:bg-theme-subtle text-theme-secondary"
+              className="md:hidden p-1.5 rounded-element hover:bg-theme-subtle text-theme-text-secondary"
               aria-label="打开订阅源菜单"
             >
               <Menu className="w-5 h-5" />
             </button>
             <h2
-              className="font-bold text-base text-theme-primary truncate max-w-[200px] tracking-tight"
+              className="font-bold text-base text-theme-text-primary truncate max-w-[200px] tracking-tight"
               title={headerTitle}
             >
               {headerTitle}
             </h2>
-            <span className="text-xs font-mono text-theme-muted shrink-0">
+            <span className="text-xs font-mono tabular-nums text-theme-text-muted shrink-0">
               ({filteredArticles.length})
             </span>
           </div>
@@ -82,7 +82,7 @@ export const ArticleList: React.FC<ArticleListProps> = ({
             <button
               onClick={handleMarkAllClick}
               disabled={isMarkingAll}
-              className="text-xs flex items-center space-x-1 text-theme-secondary hover:text-theme-accent disabled:opacity-50 disabled:cursor-not-allowed py-1 px-2 rounded-xl hover:bg-theme-subtle transition-all duration-175 ease-astryx shrink-0"
+              className="text-xs flex items-center space-x-1 text-theme-text-secondary hover:text-theme-accent disabled:opacity-50 disabled:cursor-not-allowed py-1 px-2 rounded-element hover:bg-theme-subtle transition-all duration-fast ease-astryx shrink-0"
               title="将当前列表全部标为已读"
             >
               <CheckCheck className="w-3.5 h-3.5" />
@@ -95,18 +95,18 @@ export const ArticleList: React.FC<ArticleListProps> = ({
 
         {/* Search bar */}
         <div className="relative">
-          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-theme-muted" />
+          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-theme-text-muted" />
           <input
             type="text"
             placeholder="搜索文章或作者 (按 / 聚焦)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-theme-card border border-theme-subtle focus:border-theme-accent focus:ring-1 focus:ring-theme-accent/40 text-theme-primary placeholder:text-theme-muted outline-none transition-all duration-175 ease-astryx"
+            className="w-full pl-9 pr-8 py-2 text-xs rounded-element bg-theme-card border border-theme-border-subtle focus:border-theme-accent focus:ring-1 focus:ring-theme-accent/40 text-theme-text-primary placeholder:text-theme-text-muted outline-none transition-all duration-fast ease-astryx"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-theme-muted hover:text-theme-primary"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-theme-text-muted hover:text-theme-text-primary"
               aria-label="清空搜索"
             >
               <X className="w-3 h-3" />
@@ -115,15 +115,15 @@ export const ArticleList: React.FC<ArticleListProps> = ({
         </div>
 
         {/* Filter pills */}
-        <div className="flex items-center space-x-1 bg-theme-subtle p-1 rounded-xl text-xs font-medium border border-theme-subtle">
+        <div className="flex items-center space-x-1 bg-theme-subtle p-1 rounded-element text-xs font-medium border border-theme-border-subtle">
           {(['all', 'unread', 'starred'] as FilterMode[]).map((mode) => (
             <button
               key={mode}
               onClick={() => setFilterMode(mode)}
-              className={`flex-1 py-1 rounded-lg transition-all duration-175 ease-astryx capitalize ${
+              className={`flex-1 py-1 rounded-inner transition-all duration-fast ease-astryx capitalize ${
                 filterMode === mode
-                  ? 'bg-theme-card text-theme-primary shadow-xs font-semibold'
-                  : 'text-theme-secondary hover:text-theme-primary'
+                  ? 'bg-theme-card text-theme-text-primary shadow-low font-semibold'
+                  : 'text-theme-text-secondary hover:text-theme-text-primary'
               }`}
             >
               {mode === 'all' ? '全部' : mode === 'unread' ? '未读' : '星标'}
@@ -145,22 +145,22 @@ export const ArticleList: React.FC<ArticleListProps> = ({
         {isLoading && articles.length === 0 ? (
           <div className="p-4 space-y-3">
             {[1, 2, 3, 4].map((idx) => (
-              <div key={idx} className="p-3 rounded-xl bg-theme-card border border-theme-subtle animate-pulse space-y-2">
-                <div className="h-3.5 bg-theme-subtle rounded w-3/4" />
-                <div className="h-3 bg-theme-subtle rounded w-full" />
-                <div className="h-2.5 bg-theme-subtle rounded w-1/3" />
+              <div key={idx} className="p-3 rounded-container bg-theme-card border border-theme-border-subtle animate-pulse space-y-2">
+                <div className="h-3.5 bg-theme-subtle rounded-inner w-3/4" />
+                <div className="h-3 bg-theme-subtle rounded-inner w-full" />
+                <div className="h-2.5 bg-theme-subtle rounded-inner w-1/3" />
               </div>
             ))}
           </div>
         ) : error && articles.length === 0 ? (
-          <div className="h-64 flex flex-col items-center justify-center p-6 text-center text-theme-muted">
-            <AlertCircle className="w-10 h-10 stroke-[1.5] mb-3 text-red-500/80" />
-            <p className="text-sm font-medium text-theme-primary">加载文章失败</p>
-            <p className="text-xs text-theme-muted mt-1 max-w-xs break-words">{error}</p>
+          <div className="h-64 flex flex-col items-center justify-center p-6 text-center text-theme-text-muted">
+            <AlertCircle className="w-10 h-10 stroke-[1.5] mb-3 text-theme-error/80" />
+            <p className="text-sm font-medium text-theme-text-primary">加载文章失败</p>
+            <p className="text-xs text-theme-text-muted mt-1 max-w-xs break-words">{error}</p>
             {onRetry && (
               <button
                 onClick={onRetry}
-                className="mt-4 inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-theme-subtle hover:bg-theme-subtle-hover text-xs font-medium text-theme-primary transition-colors"
+                className="mt-4 inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-element bg-theme-subtle hover:bg-theme-subtle-hover text-xs font-medium text-theme-text-primary transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>重新加载</span>
@@ -168,10 +168,10 @@ export const ArticleList: React.FC<ArticleListProps> = ({
             )}
           </div>
         ) : filteredArticles.length === 0 ? (
-          <div className="h-64 flex flex-col items-center justify-center p-6 text-center text-theme-muted">
-            <Inbox className="w-12 h-12 stroke-[1.2] mb-3 opacity-40 text-theme-primary" />
-            <p className="text-sm font-medium text-theme-primary">暂无文章</p>
-            <p className="text-xs text-theme-muted mt-1">
+          <div className="h-64 flex flex-col items-center justify-center p-6 text-center text-theme-text-muted">
+            <Inbox className="w-12 h-12 stroke-[1.2] mb-3 opacity-40 text-theme-text-primary" />
+            <p className="text-sm font-medium text-theme-text-primary">暂无文章</p>
+            <p className="text-xs text-theme-text-muted mt-1">
               {searchQuery ? '没有找到匹配的搜索结果' : '所有文章已读完，放松一下吧'}
             </p>
           </div>

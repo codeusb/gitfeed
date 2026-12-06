@@ -63,8 +63,8 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
           <TouchableOpacity onPress={onToggleStar} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} activeOpacity={0.7}>
             <Star
               size={16}
-              color={isStarred ? '#f59e0b' : tokens.textMuted}
-              fill={isStarred ? '#f59e0b' : 'none'}
+              color={isStarred ? tokens.statusWarning : tokens.textMuted}
+              fill={isStarred ? tokens.statusWarning : 'none'}
               strokeWidth={2}
             />
           </TouchableOpacity>

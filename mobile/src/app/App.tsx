@@ -151,7 +151,7 @@ function MainAppContent({
             </View>
           ) : loadError && articles.length === 0 ? (
             <View style={styles.emptyContainer}>
-              <AlertCircle size={44} color="#ef4444" strokeWidth={1.5} style={{ marginBottom: 12 }} />
+              <AlertCircle size={44} color={tokens.statusError} strokeWidth={1.5} style={{ marginBottom: 12 }} />
               <Text style={[styles.emptyTitle, { color: tokens.textPrimary }]}>加载失败</Text>
               <Text style={[styles.emptyDesc, { color: tokens.textMuted }]}>{loadError}</Text>
               <TouchableOpacity
@@ -160,7 +160,7 @@ function MainAppContent({
                   marginTop: 14,
                   paddingHorizontal: 18,
                   paddingVertical: 8,
-                  borderRadius: 10,
+                  borderRadius: 8,
                   backgroundColor: tokens.accent,
                 }}
                 activeOpacity={0.8}

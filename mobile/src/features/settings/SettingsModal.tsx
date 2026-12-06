@@ -120,10 +120,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <View style={styles.paletteRow}>
               {[
                 { id: 'orange', name: '暖橙', color: '#EB6E00' },
-                { id: 'blue', name: '蔚蓝', color: '#0171E3' },
-                { id: 'purple', name: '极光紫', color: '#6B1EFD' },
-                { id: 'green', name: '翡翠绿', color: '#0B991F' },
-                { id: 'monochrome', name: '黑白', color: tokens.isDark ? '#f1f1f1' : '#1b1b1b' },
+                { id: 'blue', name: '蔚蓝', color: '#0064E0' },
+                { id: 'purple', name: '极光紫', color: '#5B08D8' },
+                { id: 'green', name: '翡翠绿', color: '#0D8626' },
+                { id: 'monochrome', name: '黑白', color: tokens.isDark ? '#DFE2E5' : '#0A1317' },
               ].map((p) => {
                 const isSelected = (formData.palette || 'orange') === p.id;
                 return (

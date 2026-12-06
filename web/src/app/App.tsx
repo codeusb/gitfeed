@@ -59,7 +59,7 @@ export const App: React.FC = () => {
 
   return (
     <ErrorBoundary fallbackTitle="应用渲染异常">
-      <div className="flex h-screen w-screen overflow-hidden bg-[#f1f1f1] dark:bg-[#1b1b1b] text-black dark:text-white font-sans selection:bg-[#EB6E00]/20 selection:text-[#EB6E00]">
+      <div className="flex h-screen w-screen overflow-hidden bg-theme-page text-theme-text-primary font-sans selection:bg-theme-accent-subtle selection:text-theme-accent">
         {/* 1. Desktop Sidebar */}
         <div className={`h-full shrink-0 ${isImmersive ? 'hidden' : 'hidden md:flex'}`}>
           <Sidebar
@@ -87,12 +87,12 @@ export const App: React.FC = () => {
 
         {/* Mobile Drawer */}
         {mobileDrawerOpen && (
-          <div className="fixed inset-0 z-40 md:hidden flex">
+          <div className="fixed inset-0 z-modal md:hidden flex">
             <div
-              className="fixed inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-md"
+              className="fixed inset-0 bg-theme-overlay backdrop-blur-md"
               onClick={() => setMobileDrawerOpen(false)}
             />
-            <div className="relative w-72 max-w-[80vw] h-full z-10 shadow-2xl animate-in slide-in-from-left duration-200">
+            <div className="relative w-72 max-w-[80vw] h-full z-sticky shadow-high animate-in slide-in-from-left duration-200">
               <Sidebar
                 categories={categories}
                 feeds={feeds}
@@ -171,7 +171,7 @@ export const App: React.FC = () => {
           <ErrorBoundary fallbackTitle="文章阅读器渲染异常">
             <Suspense
               fallback={
-                <div className="flex-1 h-full flex items-center justify-center text-xs text-theme-muted bg-theme-page">
+                <div className="flex-1 h-full flex items-center justify-center text-xs text-theme-text-muted bg-theme-page">
                   正在加载阅读器...
                 </div>
               }

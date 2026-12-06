@@ -65,23 +65,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <aside className="w-full md:w-64 lg:w-72 h-full flex flex-col bg-theme-surface border-r border-theme-subtle text-theme-primary select-none transition-colors duration-175 ease-astryx">
+    <aside className="w-full md:w-64 lg:w-72 h-full flex flex-col bg-theme-surface border-r border-theme-border-subtle text-theme-text-primary select-none transition-colors duration-fast ease-astryx">
       {/* Brand Header */}
-      <div className="p-4 border-b border-theme-subtle flex items-center justify-between">
+      <div className="p-4 border-b border-theme-border-subtle flex items-center justify-between">
         <div className="flex items-center space-x-2.5">
           <img
             src="./favicon.png"
             alt="GitFeed"
-            className="w-8 h-8 rounded-xl object-cover border border-theme-subtle shadow-sm bg-white"
+            className="w-8 h-8 rounded-element object-cover border border-theme-border-subtle shadow-low bg-theme-surface"
           />
           <div>
-            <h1 className="font-bold text-base leading-tight tracking-tight text-theme-primary flex items-center gap-1.5 font-sans">
+            <h1 className="font-bold text-base leading-tight tracking-tight text-theme-text-primary flex items-center gap-1.5 font-sans">
               GitFeed
-              <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-theme-accent-subtle text-theme-accent">
+              <span className="text-xs uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-theme-accent-subtle text-theme-accent">
                 Tokens
               </span>
             </h1>
-            <p className="text-[11px] text-theme-muted">Git-as-Backend RSS</p>
+            <p className="text-xs text-theme-text-muted">Git-as-Backend RSS</p>
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClick={onRefresh}
           disabled={isRefreshing}
           title="Refresh feeds"
-          className="p-2 rounded-xl hover:bg-theme-subtle text-theme-secondary hover:text-theme-primary transition-all duration-175 ease-astryx"
+          className="p-2 rounded-element hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary transition-all duration-fast ease-astryx"
         >
           <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-theme-accent' : ''}`} />
         </button>
@@ -99,10 +99,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="px-3 pt-3 pb-2 space-y-1">
         <button
           onClick={() => handleSelect({ type: 'unread', title: '未读文章' })}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-all duration-175 ease-astryx ${
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-element text-sm font-medium transition-all duration-fast ease-astryx ${
             currentSelection.type === 'unread'
-              ? 'bg-theme-accent text-theme-accent-contrast shadow-sm'
-              : 'hover:bg-theme-subtle text-theme-secondary hover:text-theme-primary'
+              ? 'bg-theme-accent text-theme-accent-contrast shadow-low'
+              : 'hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary'
           }`}
         >
           <div className="flex items-center space-x-2.5">
@@ -111,10 +111,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           {unreadCount > 0 && (
             <span
-              className={`text-xs px-2 py-0.5 rounded-full font-mono font-semibold ${
+              className={`text-xs px-2 py-0.5 rounded-full font-mono tabular-nums font-semibold ${
                 currentSelection.type === 'unread'
                   ? 'bg-black/20 dark:bg-white/20 text-inherit'
-                  : 'bg-theme-subtle text-theme-primary'
+                  : 'bg-theme-subtle text-theme-text-primary'
               }`}
             >
               {unreadCount}
@@ -124,10 +124,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         <button
           onClick={() => handleSelect({ type: 'all', title: '全部文章' })}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-all duration-175 ease-astryx ${
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-element text-sm font-medium transition-all duration-fast ease-astryx ${
             currentSelection.type === 'all'
-              ? 'bg-theme-accent text-theme-accent-contrast shadow-sm'
-              : 'hover:bg-theme-subtle text-theme-secondary hover:text-theme-primary'
+              ? 'bg-theme-accent text-theme-accent-contrast shadow-low'
+              : 'hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary'
           }`}
         >
           <div className="flex items-center space-x-2.5">
@@ -138,10 +138,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         <button
           onClick={() => handleSelect({ type: 'starred', title: '星标收藏' })}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-all duration-175 ease-astryx ${
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-element text-sm font-medium transition-all duration-fast ease-astryx ${
             currentSelection.type === 'starred'
-              ? 'bg-theme-accent text-theme-accent-contrast shadow-sm'
-              : 'hover:bg-theme-subtle text-theme-secondary hover:text-theme-primary'
+              ? 'bg-theme-accent text-theme-accent-contrast shadow-low'
+              : 'hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary'
           }`}
         >
           <div className="flex items-center space-x-2.5">
@@ -150,10 +150,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           {starredCount > 0 && (
             <span
-              className={`text-xs px-2 py-0.5 rounded-full font-mono font-semibold ${
+              className={`text-xs px-2 py-0.5 rounded-full font-mono tabular-nums font-semibold ${
                 currentSelection.type === 'starred'
                   ? 'bg-black/20 dark:bg-white/20 text-inherit'
-                  : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                  : 'bg-theme-warning/15 text-theme-warning'
               }`}
             >
               {starredCount}
@@ -165,12 +165,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Categories & Feeds Section */}
       <div className="flex-1 overflow-y-auto px-3 py-2 space-y-4">
         <div className="flex items-center justify-between px-1">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-theme-muted">
+          <span className="text-xs font-bold uppercase tracking-wider text-theme-text-muted">
             订阅源列表
           </span>
           <button
             onClick={onOpenFeedManager}
-            className="text-[11px] text-theme-accent hover:underline font-medium transition-colors"
+            className="text-xs text-theme-accent hover:underline font-medium transition-colors"
           >
             管理源
           </button>
@@ -190,10 +190,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           return (
             <div key={category.id} className="space-y-0.5">
               <div
-                className={`group flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-all duration-175 ease-astryx ${
+                className={`group flex items-center justify-between px-2.5 py-1.5 rounded-element text-xs font-semibold cursor-pointer transition-all duration-fast ease-astryx ${
                   isCategorySelected
                     ? 'bg-theme-accent-subtle text-theme-accent'
-                    : 'text-theme-secondary hover:bg-theme-subtle hover:text-theme-primary'
+                    : 'text-theme-text-secondary hover:bg-theme-subtle hover:text-theme-text-primary'
                 }`}
               >
                 <div
@@ -206,7 +206,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
                 <div className="flex items-center space-x-1 shrink-0">
                   {catUnread > 0 && (
-                    <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-theme-subtle font-mono font-bold text-theme-primary">
+                    <span className="text-xs px-1.5 py-0.2 rounded-full bg-theme-subtle font-mono tabular-nums font-bold text-theme-text-primary">
                       {catUnread}
                     </span>
                   )}
@@ -215,7 +215,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       e.stopPropagation();
                       toggleCategory(category.id);
                     }}
-                    className="p-1 hover:text-theme-primary rounded-md"
+                    className="p-1 hover:text-theme-text-primary rounded-inner"
                   >
                     {isCollapsed ? (
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -228,7 +228,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
               {/* Sub Feeds */}
               {!isCollapsed && (
-                <div className="pl-3.5 space-y-0.5 border-l border-theme-subtle ml-2.5 mt-1">
+                <div className="pl-3.5 space-y-0.5 border-l border-theme-border-subtle ml-2.5 mt-1">
                   {catFeeds.map((feed) => {
                     const isFeedSelected =
                       currentSelection.type === 'feed' && currentSelection.id === feed.id;
@@ -238,15 +238,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       <button
                         key={feed.id}
                         onClick={() => handleSelect({ type: 'feed', id: feed.id, title: feed.title })}
-                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-all duration-175 ease-astryx ${
+                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-element text-xs transition-all duration-fast ease-astryx ${
                           isFeedSelected
                             ? 'bg-theme-accent-subtle text-theme-accent font-semibold'
-                            : 'text-theme-secondary hover:bg-theme-subtle hover:text-theme-primary'
+                            : 'text-theme-text-secondary hover:bg-theme-subtle hover:text-theme-text-primary'
                         }`}
                       >
                         <span className="truncate pr-1 text-left" title={feed.title}>{feed.title}</span>
                         {unread > 0 && (
-                          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-theme-accent-subtle text-theme-accent font-mono font-semibold shrink-0">
+                          <span className="text-xs px-1.5 py-0.2 rounded-full bg-theme-accent-subtle text-theme-accent font-mono tabular-nums font-semibold shrink-0">
                             {unread}
                           </span>
                         )}
@@ -261,8 +261,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Controls */}
-      <div className="p-3 border-t border-theme-subtle space-y-2.5">
-        <div className="flex items-center justify-between text-xs text-theme-secondary">
+      <div className="p-3 border-t border-theme-border-subtle space-y-2.5">
+        <div className="flex items-center justify-between text-xs text-theme-text-secondary">
           <button
             onClick={() => {
               if (
@@ -274,7 +274,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onMarkAllRead();
             }}
             disabled={isRefreshing}
-            className="flex items-center space-x-1.5 px-2 py-1.5 rounded-xl hover:bg-theme-subtle text-theme-secondary hover:text-theme-primary disabled:opacity-50 transition-all duration-175 ease-astryx"
+            className="flex items-center space-x-1.5 px-2 py-1.5 rounded-element hover:bg-theme-subtle text-theme-text-secondary hover:text-theme-text-primary disabled:opacity-50 transition-all duration-fast ease-astryx"
             title="全部标为已读"
           >
             <CheckCheck className="w-3.5 h-3.5 text-theme-success" />
@@ -284,7 +284,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="flex items-center space-x-1">
             <button
               onClick={onToggleTheme}
-              className="p-1.5 rounded-xl hover:bg-theme-subtle hover:text-theme-primary transition-all duration-175 ease-astryx"
+              className="p-1.5 rounded-element hover:bg-theme-subtle hover:text-theme-text-primary transition-all duration-fast ease-astryx"
               title="切换主题 (日间 / 夜间)"
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
@@ -292,7 +292,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             <button
               onClick={onOpenSettings}
-              className="p-1.5 rounded-xl hover:bg-theme-subtle hover:text-theme-primary transition-all duration-175 ease-astryx"
+              className="p-1.5 rounded-element hover:bg-theme-subtle hover:text-theme-text-primary transition-all duration-fast ease-astryx"
               title="设置"
             >
               <Settings className="w-4 h-4" />
@@ -301,7 +301,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {stats?.lastUpdated && (
-          <div className="text-[10px] text-center text-theme-muted font-mono truncate">
+          <div className="text-xs text-center text-theme-text-muted font-mono tabular-nums truncate">
             更新于: {new Date(stats.lastUpdated).toLocaleDateString()} {new Date(stats.lastUpdated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </div>
         )}

@@ -8,12 +8,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Fully Tokenized Semantic Color Palette
+        // Astryx Core 0.7.19 Tokenized Semantic Color Palette
         theme: {
           page: 'var(--bg-page)',
           surface: 'var(--bg-surface)',
           card: 'var(--bg-card)',
           'card-hover': 'var(--bg-card-hover)',
+          'card-read': 'var(--bg-card-read)',
           subtle: 'var(--bg-subtle)',
           'subtle-hover': 'var(--bg-subtle-hover)',
           input: 'var(--bg-input)',
@@ -44,21 +45,55 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Figtree', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
-        mono: ['"SF Mono"', '"JetBrains Mono"', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+        mono: ['"SF Mono"', 'Monaco', 'Consolas', 'monospace'],
+      },
+      fontSize: {
+        '4xs': ['var(--font-size-4xs)', { lineHeight: '1.5' }],
+        '3xs': ['var(--font-size-3xs)', { lineHeight: '1.5' }],
+        '2xs': ['var(--font-size-2xs)', { lineHeight: '1.5' }],
+        xs: ['var(--font-size-xs)', { lineHeight: '1.6' }],
+        sm: ['var(--font-size-sm)', { lineHeight: '1.6667' }],
+        base: ['var(--font-size-base)', { lineHeight: '1.4286' }],
+        lg: ['var(--font-size-lg)', { lineHeight: '1.4118' }],
+        xl: ['var(--font-size-xl)', { lineHeight: '1.4' }],
+        '2xl': ['var(--font-size-2xl)', { lineHeight: '1.3333' }],
+        '3xl': ['var(--font-size-3xl)', { lineHeight: '1.2414' }],
+        '4xl': ['var(--font-size-4xl)', { lineHeight: '1.2571' }],
+        '5xl': ['var(--font-size-5xl)', { lineHeight: '1.2381' }],
       },
       borderRadius: {
-        'inner': '8px',
-        'element': '12px',
-        'container': '16px',
+        none: 'var(--radius-none)',
+        inner: 'var(--radius-inner)',
+        element: 'var(--radius-element)',
+        container: 'var(--radius-container)',
+        page: 'var(--radius-page)',
+        full: 'var(--radius-full)',
+      },
+      boxShadow: {
+        low: 'var(--shadow-low)',
+        med: 'var(--shadow-med)',
+        high: 'var(--shadow-high)',
+        'inset-hover': 'var(--shadow-inset-hover)',
+        'inset-selected': 'var(--shadow-inset-selected)',
+        'inset-success': 'var(--shadow-inset-success)',
+        'inset-warning': 'var(--shadow-inset-warning)',
+        'inset-error': 'var(--shadow-inset-error)',
+      },
+      zIndex: {
+        base: '0',
+        sticky: '10',
+        dropdown: '20',
+        modal: '30',
+        toast: '40',
       },
       transitionTimingFunction: {
-        'astryx': 'cubic-bezier(0.24, 1, 0.4, 1)',
+        astryx: 'cubic-bezier(0.24, 1, 0.4, 1)',
       },
       transitionDuration: {
-        'fast': '175ms',
-        'medium': '410ms',
-      }
+        fast: '175ms',
+        medium: '410ms',
+      },
     },
   },
   plugins: [],

@@ -246,7 +246,7 @@ export const ReaderModal: React.FC<ReaderModalProps> = ({
               </View>
             ) : error ? (
               <View style={styles.loadingContainer}>
-                <Text style={[styles.loadingText, { color: '#ef4444', marginBottom: 10 }]}>
+                <Text style={[styles.loadingText, { color: tokens.statusError, marginBottom: 10 }]}>
                   加载正文失败：{error}
                 </Text>
                 <TouchableOpacity
@@ -351,8 +351,8 @@ export const ReaderModal: React.FC<ReaderModalProps> = ({
             >
               <Star
                 size={18}
-                color={isStarred ? '#f59e0b' : tokens.textPrimary}
-                fill={isStarred ? '#f59e0b' : 'none'}
+                color={isStarred ? tokens.statusWarning : tokens.textPrimary}
+                fill={isStarred ? tokens.statusWarning : 'none'}
                 strokeWidth={2}
               />
             </TouchableOpacity>
@@ -445,7 +445,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.12,
     shadowRadius: 10,
     elevation: 8,
-    zIndex: 99,
+    zIndex: 30,
   },
   floatingActionBtn: {
     flex: 1,

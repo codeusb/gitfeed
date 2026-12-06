@@ -22,51 +22,51 @@ export const MobileNav: React.FC<MobileNavProps> = ({
   onOpenSettings,
 }) => {
   return (
-    <nav className="md:hidden h-14 bg-white/90 dark:bg-[#1b1b1b]/90 backdrop-blur-lg border-t border-black/[0.08] dark:border-white/[0.1] flex items-center justify-around px-2 shrink-0 z-20 pb-safe transition-colors duration-175 ease-astryx">
+    <nav className="md:hidden h-14 bg-theme-surface/90 backdrop-blur-lg border-t border-theme-border-subtle flex items-center justify-around px-2 shrink-0 z-dropdown pb-safe transition-colors duration-fast ease-astryx">
       <button
         onClick={onOpenDrawer}
-        className="flex flex-col items-center justify-center py-1.5 px-3 rounded-xl text-[#474747] dark:text-[#9e9e9e] hover:text-black dark:hover:text-white transition-all duration-175"
+        className="flex flex-col items-center justify-center py-1.5 px-3 rounded-element text-theme-text-secondary hover:text-theme-text-primary transition-all duration-fast"
       >
         <Rss className="w-5 h-5 mb-0.5" />
-        <span className="text-[10px] font-medium tracking-tight">订阅源</span>
+        <span className="text-xs font-medium tracking-tight">订阅源</span>
       </button>
 
       <button
         onClick={onSelectArticles}
-        className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-xl relative transition-all duration-175 ${
+        className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-element relative transition-all duration-fast ${
           currentSelection.type !== 'starred'
-            ? 'text-[#EB6E00] dark:text-[#FF7A1A] font-semibold'
-            : 'text-[#474747] dark:text-[#9e9e9e]'
+            ? 'text-theme-accent font-semibold'
+            : 'text-theme-text-secondary'
         }`}
       >
         <BookOpen className="w-5 h-5 mb-0.5" />
-        <span className="text-[10px] tracking-tight">文章</span>
+        <span className="text-xs tracking-tight">文章</span>
         {unreadCount > 0 && (
-          <span className="absolute top-1.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#EB6E00]" />
+          <span className="absolute top-1.5 right-2.5 w-1.5 h-1.5 rounded-full bg-theme-accent" />
         )}
       </button>
 
       <button
         onClick={onSelectStarred}
-        className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-xl relative transition-all duration-175 ${
+        className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-element relative transition-all duration-fast ${
           currentSelection.type === 'starred'
-            ? 'text-[#EB6E00] dark:text-[#FF7A1A] font-semibold'
-            : 'text-[#474747] dark:text-[#9e9e9e]'
+            ? 'text-theme-accent font-semibold'
+            : 'text-theme-text-secondary'
         }`}
       >
-        <Star className={`w-5 h-5 mb-0.5 ${currentSelection.type === 'starred' ? 'fill-current text-amber-500' : ''}`} />
-        <span className="text-[10px] tracking-tight">星标</span>
+        <Star className={`w-5 h-5 mb-0.5 ${currentSelection.type === 'starred' ? 'fill-current text-theme-warning' : ''}`} />
+        <span className="text-xs tracking-tight">星标</span>
         {starredCount > 0 && (
-          <span className="absolute top-1.5 right-2.5 w-1.5 h-1.5 rounded-full bg-amber-500" />
+          <span className="absolute top-1.5 right-2.5 w-1.5 h-1.5 rounded-full bg-theme-warning" />
         )}
       </button>
 
       <button
         onClick={onOpenSettings}
-        className="flex flex-col items-center justify-center py-1.5 px-3 rounded-xl text-[#474747] dark:text-[#9e9e9e] hover:text-black dark:hover:text-white transition-all duration-175"
+        className="flex flex-col items-center justify-center py-1.5 px-3 rounded-element text-theme-text-secondary hover:text-theme-text-primary transition-all duration-fast"
       >
         <Settings className="w-5 h-5 mb-0.5" />
-        <span className="text-[10px] font-medium tracking-tight">设置</span>
+        <span className="text-xs font-medium tracking-tight">设置</span>
       </button>
     </nav>
   );
