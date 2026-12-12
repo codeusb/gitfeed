@@ -9,15 +9,6 @@
   ],
   "feeds": [
     {
-      "id": "javascript-weekly",
-      "title": "JavaScript Weekly",
-      "url": "http://javascriptweekly.com/rss",
-      "siteUrl": "https://javascriptweekly.com/",
-      "category": "tech",
-      "description": "Weekly roundup of JavaScript news and articles",
-      "enabled": true
-    },
-    {
       "id": "橘鸦ai早报",
       "title": "橘鸦AI早报",
       "url": "https://daily.juya.uk/rss.xml",
@@ -27,21 +18,30 @@
       "enabled": true
     },
     {
-      "id": "node-weekly",
-      "title": "Node Weekly",
-      "url": "http://nodeweekly.com/rss/1j9a0ll9",
-      "siteUrl": "https://nodeweekly.com/",
-      "category": "tech",
-      "description": "Weekly Node.js newsletter",
-      "enabled": true
-    },
-    {
       "id": "阮一峰的网络日志",
       "title": "阮一峰的网络日志",
       "url": "http://feeds.feedburner.com/ruanyifeng",
       "siteUrl": "http://www.ruanyifeng.com/blog/",
       "category": "tech",
       "description": "科技爱好者周刊与技术随笔",
+      "enabled": true
+    },
+    {
+      "id": "javascript-weekly",
+      "title": "JavaScript Weekly",
+      "url": "http://javascriptweekly.com/rss",
+      "siteUrl": "https://javascriptweekly.com/",
+      "category": "tech",
+      "description": "Weekly roundup of JavaScript news and articles",
+      "enabled": true
+    },
+    {
+      "id": "node-weekly",
+      "title": "Node Weekly",
+      "url": "http://nodeweekly.com/rss/1j9a0ll9",
+      "siteUrl": "https://nodeweekly.com/",
+      "category": "tech",
+      "description": "Weekly Node.js newsletter",
       "enabled": true
     },
     {
