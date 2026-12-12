@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T07:04:53.192760+00:00",
+  "lastUpdated": "2026-12-12T15:13:59.925387+00:00",
   "totalArticles": 60,
   "newArticlesInThisRun": 0,
   "prunedArticles": 0,
@@ -9,7 +9,7 @@
       "title": "橘鸦AI早报",
       "category": "tech",
       "url": "https://daily.juya.uk/rss.xml",
-      "lastChecked": "2026-12-12T07:04:50.295427+00:00",
+      "lastChecked": "2026-12-12T15:13:58.057604+00:00",
       "status": "ok",
       "articlesFetched": 10,
       "error": null
@@ -18,7 +18,7 @@
       "title": "阮一峰的网络日志",
       "category": "tech",
       "url": "http://feeds.feedburner.com/ruanyifeng",
-      "lastChecked": "2026-12-12T07:04:50.614606+00:00",
+      "lastChecked": "2026-12-12T15:13:58.395042+00:00",
       "status": "ok",
       "articlesFetched": 6,
       "error": null
@@ -27,7 +27,7 @@
       "title": "JavaScript Weekly",
       "category": "tech",
       "url": "http://javascriptweekly.com/rss",
-      "lastChecked": "2026-12-12T07:04:51.171985+00:00",
+      "lastChecked": "2026-12-12T15:13:58.702583+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -36,7 +36,7 @@
       "title": "Node Weekly",
       "category": "tech",
       "url": "http://nodeweekly.com/rss/1j9a0ll9",
-      "lastChecked": "2026-12-12T07:04:51.514643+00:00",
+      "lastChecked": "2026-12-12T15:13:58.994902+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -45,7 +45,7 @@
       "title": "Frontend Focus",
       "category": "tech",
       "url": "https://frontendfoc.us/rss",
-      "lastChecked": "2026-12-12T07:04:52.457861+00:00",
+      "lastChecked": "2026-12-12T15:13:59.457764+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -54,7 +54,7 @@
       "title": "React Status",
       "category": "tech",
       "url": "https://react.statuscode.com/rss",
-      "lastChecked": "2026-12-12T07:04:53.180345+00:00",
+      "lastChecked": "2026-12-12T15:13:59.914472+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
