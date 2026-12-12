@@ -5,51 +5,9 @@
       "name": "Tech 精选",
       "nameEn": "Tech",
       "icon": "cpu"
-    },
-    {
-      "id": "t-language",
-      "name": "编程与语言",
-      "nameEn": "T-language",
-      "icon": "code"
     }
   ],
   "feeds": [
-    {
-      "id": "golang-weekly",
-      "title": "Golang Weekly",
-      "url": "http://golangweekly.com/rss",
-      "siteUrl": "https://golangweekly.com/",
-      "category": "t-language",
-      "description": "Weekly newsletter about the Go programming language",
-      "enabled": true
-    },
-    {
-      "id": "github-weekly-trending-repositories",
-      "title": "GitHub Weekly Trending Repositories",
-      "url": "https://mshibanami.github.io/GitHubTrendingRSS/weekly/all.xml",
-      "siteUrl": "https://mshibanami.github.io/GitHubTrendingRSS",
-      "category": "t-language",
-      "description": "Weekly trending repos across GitHub",
-      "enabled": true
-    },
-    {
-      "id": "postgres-weekly",
-      "title": "Postgres Weekly",
-      "url": "http://postgresweekly.com/rss/1g42j1di",
-      "siteUrl": "https://postgresweekly.com/",
-      "category": "t-language",
-      "description": "Weekly curated news and articles for PostgreSQL",
-      "enabled": true
-    },
-    {
-      "id": "changelog",
-      "title": "Changelog",
-      "url": "http://feeds.feedburner.com/thechangelog",
-      "siteUrl": "https://changelog.com/",
-      "category": "tech",
-      "description": "Software news and podcast episodes",
-      "enabled": true
-    },
     {
       "id": "javascript-weekly",
       "title": "JavaScript Weekly",
@@ -102,15 +60,6 @@
       "siteUrl": "https://react.statuscode.com/",
       "category": "tech",
       "description": "Weekly curated React ecosystem newsletter",
-      "enabled": true
-    },
-    {
-      "id": "selfh-st",
-      "title": "selfh.st",
-      "url": "https://selfh.st/rss/",
-      "siteUrl": "https://selfh.st",
-      "category": "tech",
-      "description": "Self-hosting newsletter and directory",
       "enabled": true
     }
   ]
