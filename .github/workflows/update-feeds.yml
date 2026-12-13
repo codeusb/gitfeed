@@ -72,3 +72,10 @@ jobs:
             git pull --rebase origin main
             git push origin main
           fi
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: b93b0db30fb98367baf949625bc2ce1f
+          command: pages deploy web/dist --project-name=gitfeed --branch=main
