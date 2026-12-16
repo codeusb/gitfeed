@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-15T19:55:49.886653+00:00",
-  "totalArticles": 64,
-  "newArticlesInThisRun": 2,
+  "lastUpdated": "2026-12-16T11:59:22.902532+00:00",
+  "totalArticles": 65,
+  "newArticlesInThisRun": 1,
   "prunedArticles": 0,
   "activeFeeds": 6,
   "feedStatuses": {
@@ -9,7 +9,7 @@
       "title": "橘鸦AI早报",
       "category": "tech",
       "url": "https://daily.juya.uk/rss.xml",
-      "lastChecked": "2026-12-15T19:55:47.034189+00:00",
+      "lastChecked": "2026-12-16T11:59:21.088411+00:00",
       "status": "ok",
       "articlesFetched": 10,
       "error": null
@@ -18,7 +18,7 @@
       "title": "阮一峰的网络日志",
       "category": "tech",
       "url": "http://feeds.feedburner.com/ruanyifeng",
-      "lastChecked": "2026-12-15T19:55:47.406297+00:00",
+      "lastChecked": "2026-12-16T11:59:21.390875+00:00",
       "status": "ok",
       "articlesFetched": 6,
       "error": null
@@ -27,7 +27,7 @@
       "title": "JavaScript Weekly",
       "category": "tech",
       "url": "http://javascriptweekly.com/rss",
-      "lastChecked": "2026-12-15T19:55:48.021924+00:00",
+      "lastChecked": "2026-12-16T11:59:21.710013+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -36,7 +36,7 @@
       "title": "Node Weekly",
       "category": "tech",
       "url": "http://nodeweekly.com/rss/1j9a0ll9",
-      "lastChecked": "2026-12-15T19:55:48.535886+00:00",
+      "lastChecked": "2026-12-16T11:59:21.971809+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -45,7 +45,7 @@
       "title": "Frontend Focus",
       "category": "tech",
       "url": "https://frontendfoc.us/rss",
-      "lastChecked": "2026-12-15T19:55:49.208767+00:00",
+      "lastChecked": "2026-12-16T11:59:22.452279+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
@@ -54,7 +54,7 @@
       "title": "React Status",
       "category": "tech",
       "url": "https://react.statuscode.com/rss",
-      "lastChecked": "2026-12-15T19:55:49.875599+00:00",
+      "lastChecked": "2026-12-16T11:59:22.887590+00:00",
       "status": "ok",
       "articlesFetched": 4,
       "error": null
