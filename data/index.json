@@ -1,5 +1,18 @@
 [
   {
+    "id": "05323137d4c29fcd",
+    "feedId": "橘鸦ai早报",
+    "feedTitle": "橘鸦AI早报",
+    "category": "tech",
+    "title": "2026-12-17",
+    "link": "https://daily.juya.uk/issues/2026-12-17/",
+    "author": "橘鸦AI早报",
+    "publishedAt": "2026-12-17T01:58:54Z",
+    "snippet": "AI 早报 2026-12-17 视频版：YouTube ｜ 哔哩哔哩 概览 要闻 Google 推出网络安全模型 Gemini Titanium ↗ #1Google 发布 Gemini Live 1 和 Live Duplex 1 ↗ #2Google 更新 Windows 版 Gemini，支持连接本地文件夹 ↗ #3字节跳动发布 Seedance 2.6，双版本并行并预告 3.0 春节前后推出 ↗ #4字节发布 Seed 与 C...",
+    "coverImage": "https://assets.juya.uk/cover/20261217/fa3881fc-d7d7-47a1-8c5d-a389e379bea2.png",
+    "readTime": 1
+  },
+  {
     "id": "8a83985259cab706",
     "feedId": "橘鸦ai早报",
     "feedTitle": "橘鸦AI早报",
@@ -10,6 +23,19 @@
     "publishedAt": "2026-12-16T02:24:28Z",
     "snippet": "AI 早报 2026-12-16 视频版：YouTube ｜ 哔哩哔哩 概览 要闻 ChatGPT dotmail 向 Plus 用户开放，dot 现可向他人收发邮件 ↗ #1Antigravity 更新修复后台磁盘写入过多问题 ↗ #2Apple 智能首批功能面向中国用户上线 #3 模型发布 Google 发布 Lyria 4 音乐模型，支持歌曲编辑 ↗ #4Google 发布决策模型 Gemini Decision 2 ↗ #5爱诗...",
     "coverImage": "https://assets.juya.uk/cover/20261216/46798883-d439-4f20-b665-22714e809348.png",
+    "readTime": 1
+  },
+  {
+    "id": "576a0022c34ed491",
+    "feedId": "frontend-focus",
+    "feedTitle": "Frontend Focus",
+    "category": "tech",
+    "title": "The story of frontend development in 2026",
+    "link": "https://frontendfoc.us/issues/771",
+    "author": "Frontend Focus",
+    "publishedAt": "2026-12-16T00:00:00Z",
+    "snippet": "🎄 With 2026 coming to a close, this week's issue looks back at how the year shook out. We'll be back on January 6 with a roundup of the top links of 2026. See you then!__Chris Brandrick, your editor 🚀 Frontend Focus #​77...",
+    "coverImage": "https://res.cloudinary.com/cpress/image/upload/w_1280,e_sharpen:60,q_auto/bf0m6mcjmsouq8mlhbmf.jpg",
     "readTime": 1
   },
   {
