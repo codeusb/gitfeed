@@ -13,6 +13,19 @@
     "readTime": 1
   },
   {
+    "id": "7dcb584816ae46eb",
+    "feedId": "node-weekly",
+    "feedTitle": "Node Weekly",
+    "category": "tech",
+    "title": "What happened to Node in 2026",
+    "link": "https://nodeweekly.com/issues/652",
+    "author": "Node Weekly",
+    "publishedAt": "2026-12-17T00:00:00Z",
+    "snippet": "#​652 — December 17, 2026 Read on the Web 🎄 This is the final issue of 2026, so we're looking back at what happened in the Node world each month this year, as well as the links you clicked the most. We'll be back on Janu...",
+    "coverImage": "https://res.cloudinary.com/cpress/image/upload/v1653576619/lgfqinzbdqttwmhvljxb.png",
+    "readTime": 1
+  },
+  {
     "id": "8a83985259cab706",
     "feedId": "橘鸦ai早报",
     "feedTitle": "橘鸦AI早报",
