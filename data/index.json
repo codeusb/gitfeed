@@ -1,5 +1,31 @@
 [
   {
+    "id": "70263b214e6fa42b",
+    "feedId": "橘鸦ai早报",
+    "feedTitle": "橘鸦AI早报",
+    "category": "tech",
+    "title": "2026-12-18",
+    "link": "https://daily.juya.uk/issues/2026-12-18/",
+    "author": "橘鸦AI早报",
+    "publishedAt": "2026-12-18T01:33:54Z",
+    "snippet": "AI 早报 2026-12-18 视频版：YouTube ｜ 哔哩哔哩 概览 要闻 Anthropic 公开 Claude 参与提出的数百项生物学猜想，资助科学家验证 ↗ #1Claude 测试电脑端跨应用语音输入和手机端双向翻译 ↗ #2 模型发布 Mistral 联合 NVIDIA 推出 Mistral 5 Flash 与 Nano 预览版权重 ↗ #3腾讯发布 Hy Image3.5 正式版，新增视觉指代、透明图与组图生成 ↗ #...",
+    "coverImage": "https://assets.juya.uk/cover/20261218/172e8df3-63b8-40d9-ac14-0ca6397b1f62.png",
+    "readTime": 1
+  },
+  {
+    "id": "5f6fe38ca0d022c2",
+    "feedId": "阮一峰的网络日志",
+    "feedTitle": "阮一峰的网络日志",
+    "category": "tech",
+    "title": "科技爱好者周刊（第 424 期）：Awesome 仓库不再 awesome",
+    "link": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-424.html",
+    "author": "阮一峰的网络日志",
+    "publishedAt": "2026-12-18T00:12:18Z",
+    "snippet": "这里记录每周值得分享的科技内容，周五发布。 本杂志开源，欢迎投稿。另有《谁在招人》服务，发布程序员招聘信息。合作请邮件联系（yifeng.ruan@gmail.com）。 封面图 广州琶洲艺术馆的原址是水处理厂，留下了7个大型的混凝土水箱。艺术馆保留了工厂遗址，将入口抬高了8米。这样一来，它的底层是历史空间，上层是展览空间。（via） Awesome 仓库不再 awesome 大家知道，GitHub 上面有一类特殊仓库，叫做\"Aweso...",
+    "coverImage": "https://cdn.beekka.com/blogimg/asset/202612/bg2026121719.webp",
+    "readTime": 1
+  },
+  {
     "id": "05323137d4c29fcd",
     "feedId": "橘鸦ai早报",
     "feedTitle": "橘鸦AI早报",
