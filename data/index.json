@@ -13,6 +13,19 @@
     "readTime": 1
   },
   {
+    "id": "be86b070e31425b9",
+    "feedId": "javascript-weekly",
+    "feedTitle": "JavaScript Weekly",
+    "category": "tech",
+    "title": "Bun 1.5 compiles JavaScript to machine code",
+    "link": "https://javascriptweekly.com/issues/816",
+    "author": "JavaScript Weekly",
+    "publishedAt": "2026-12-22T00:00:00Z",
+    "snippet": "#​816 — December 22, 2026 Read on the Web 🎄 Welcome to the final JSW of 2026. There are a few big news items, but then we're diving into a look back at how the year shaped up for JavaScript and the links you clicked most...",
+    "coverImage": "https://res.cloudinary.com/cpress/image/upload/w_1280,e_sharpen:60,q_auto/fo6n6vhqgymv0nyi4kwl.jpg",
+    "readTime": 1
+  },
+  {
     "id": "b7cb4e1d8960186d",
     "feedId": "橘鸦ai早报",
     "feedTitle": "橘鸦AI早报",
