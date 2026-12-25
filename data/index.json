@@ -1,5 +1,31 @@
 [
   {
+    "id": "f060bd81523732a9",
+    "feedId": "橘鸦ai早报",
+    "feedTitle": "橘鸦AI早报",
+    "category": "tech",
+    "title": "2026-12-25",
+    "link": "https://daily.juya.uk/issues/2026-12-25/",
+    "author": "橘鸦AI早报",
+    "publishedAt": "2026-12-25T01:25:54Z",
+    "snippet": "AI 早报 2026-12-25 视频版：YouTube ｜ 哔哩哔哩 概览 要闻 Google Antigravity 重置 Gemini 配额，周刷新时间不变 ↗ #1腾讯发布并开源多模态模型 Hy4.1 flash ↗ #2OpenAI 发布 EIM-1 详细调查报告 ↗ #3OpenAI 更新研究加速报告，纳入 7 个未公开内部模型 ↗ #4Elon Musk 称 Grok 4.8 改用 1.8T 循环架构模型，圣诞节后至少推测...",
+    "coverImage": "https://assets.juya.uk/cover/20261225/aae47552-338f-4506-ba31-1bb9e486462e.png",
+    "readTime": 1
+  },
+  {
+    "id": "4bb54215ff0b2409",
+    "feedId": "阮一峰的网络日志",
+    "feedTitle": "阮一峰的网络日志",
+    "category": "tech",
+    "title": "科技爱好者周刊（第 425 期）：数学末日",
+    "link": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html",
+    "author": "阮一峰的网络日志",
+    "publishedAt": "2026-12-25T00:21:46Z",
+    "snippet": "这里记录每周值得分享的科技内容，周五发布。 本杂志开源，欢迎投稿。另有《谁在招人》服务，发布程序员招聘信息。合作请邮件联系（yifeng.ruan@gmail.com）。 封面图 成都新建成的一个社区公园，取名为\"墙墙猫公园\"，原因是以前这块空地上，经常有小朋友玩躲猫猫游戏。（via） 数学末日 上周，网上出现了一个叫做\"数学末日\"的网站。 它很简单，页面展示了一个 10 x 10 的方格图。 这些方格代表了2026年年初人类没有解决的...",
+    "coverImage": "https://cdn.beekka.com/blogimg/asset/202612/bg2026122406.webp",
+    "readTime": 1
+  },
+  {
     "id": "bf111f8928efd734",
     "feedId": "橘鸦ai早报",
     "feedTitle": "橘鸦AI早报",
